@@ -2,17 +2,20 @@ name: COSMIC
 on:
   pull_request:
     paths: &theme_paths
-      - 'src/**'
-      - 'manifest.json'
-      - 'README.md'
-      - 'assets/logo.png'
-      - 'stylelint.config.mjs'
-      - 'no-css-comments.yml'
-      - 'releases/cosmic-*.zip'
-      - 'package*.json'
-      - '.npmrc'
-      - '.node-version'
-      - '.github/workflows/cosmic.yml'
+      - "src/**"
+      - "tokens/**"
+      - "contract/**"
+      - "manifest.json"
+      - "README.md"
+      - "assets/logo.png"
+      - "terrazzo.config.mjs"
+      - "stylelint.config.mjs"
+      - ".prettierignore"
+      - "releases/cosmic-*.zip"
+      - "package*.json"
+      - ".npmrc"
+      - ".node-version"
+      - ".github/workflows/cosmic.yml"
   push:
     branches: [master]
     paths: *theme_paths

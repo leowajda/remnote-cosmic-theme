@@ -1,0 +1,37 @@
+name: RemNote drift
+on:
+  schedule:
+    - cron: "17 5 * * 1"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  contract:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      FEED: https://download2.remnote.io/remnote-desktop2
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version-file: .node-version
+          cache: npm
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - run: sudo apt-get install --yes --no-install-recommends ripgrep
+      - name: Download the latest RemNote desktop release
+        working-directory: ${{ runner.temp }}
+        run: |
+          curl -fsSL "$FEED/latest-linux.yml" -o feed.yml
+          curl -fsSL "$FEED/$(sed -n 's/^path: //p' feed.yml)" -o remnote.AppImage
+          test "$(sha512sum remnote.AppImage | cut -d' ' -f1 | xxd -r -p | base64 -w0)" = "$(sed -n 's/^sha512: //p' feed.yml)"
+          chmod +x remnote.AppImage
+          ./remnote.AppImage --appimage-extract resources/app.asar > /dev/null
+      - name: Regenerate the contract
+        run: npm run contract
+        env:
+          REMNOTE_ASAR: ${{ runner.temp }}/squashfs-root/resources/app.asar
+      - name: Check the theme against the new contract
+        run: npm run check
+      - name: Fail when tokens, properties, or classes changed
+        run: git diff --exit-code -I '"remnote":' -- contract/
