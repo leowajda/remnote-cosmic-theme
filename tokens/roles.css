@@ -1,10 +1,4 @@
 :root {
-  --cosmic-highlight-red: rgb(253 161 160);
-  --cosmic-highlight-orange: rgb(255 163 125);
-  --cosmic-highlight-yellow: rgb(247 224 98);
-  --cosmic-highlight-blue: rgb(99 208 223);
-  --cosmic-highlight-purple: rgb(189 137 237);
-  --cosmic-highlight-green: rgb(146 207 156);
   --cosmic-always-dark: rgb(27 27 27);
   --cosmic-always-light: rgb(255 255 255);
   --cosmic-white-hsl: 0, 0%, 100%;
@@ -90,7 +84,12 @@
   --cosmic-teal: rgb(21 101 93);
   --cosmic-yellow: rgb(100 88 17);
   --cosmic-shadow: rgb(0 0 0 / 10%);
-  --cosmic-highlight-opacity: 0.35;
+  --cosmic-highlight-red: rgb(253 161 160 / 35%);
+  --cosmic-highlight-orange: rgb(255 163 125 / 35%);
+  --cosmic-highlight-yellow: rgb(247 224 98 / 35%);
+  --cosmic-highlight-blue: rgb(99 208 223 / 35%);
+  --cosmic-highlight-purple: rgb(189 137 237 / 35%);
+  --cosmic-highlight-green: rgb(146 207 156 / 35%);
 }
 
 .dark.dark.dark,
@@ -139,5 +138,10 @@
   --cosmic-teal: rgb(88 213 199);
   --cosmic-yellow: rgb(211 191 79);
   --cosmic-shadow: rgb(0 0 0 / 34%);
-  --cosmic-highlight-opacity: 0.12;
+  --cosmic-highlight-red: rgb(253 161 160 / 12%);
+  --cosmic-highlight-orange: rgb(255 163 125 / 12%);
+  --cosmic-highlight-yellow: rgb(247 224 98 / 12%);
+  --cosmic-highlight-blue: rgb(99 208 223 / 12%);
+  --cosmic-highlight-purple: rgb(189 137 237 / 12%);
+  --cosmic-highlight-green: rgb(146 207 156 / 12%);
 }

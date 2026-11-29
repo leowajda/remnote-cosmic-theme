@@ -8,8 +8,13 @@
   --cosmic-accent-soft: color-mix(in srgb, var(--cosmic-accent) var(--cosmic-step-5), var(--cosmic-page));
   --cosmic-accent-mid: color-mix(in srgb, var(--cosmic-accent) var(--cosmic-step-10), var(--cosmic-page));
   --cosmic-green-soft: color-mix(in srgb, var(--cosmic-green) var(--cosmic-step-5), var(--cosmic-page));
+  --cosmic-green-mid: color-mix(in srgb, var(--cosmic-green) var(--cosmic-step-10), var(--cosmic-page));
   --cosmic-orange-soft: color-mix(in srgb, var(--cosmic-orange) var(--cosmic-step-5), var(--cosmic-page));
+  --cosmic-orange-mid: color-mix(in srgb, var(--cosmic-orange) var(--cosmic-step-10), var(--cosmic-page));
   --cosmic-red-soft: color-mix(in srgb, var(--cosmic-red) var(--cosmic-step-5), var(--cosmic-page));
+  --cosmic-red-mid: color-mix(in srgb, var(--cosmic-red) var(--cosmic-step-10), var(--cosmic-page));
+  --cosmic-focus: 2px solid var(--cosmic-accent);
+  --cosmic-shadow-menu: 0 4px 16px var(--cosmic-shadow);
   --rn-clr-background--focused: var(--cosmic-accent-soft);
   --rn-clr-background--hovered: var(--cosmic-hover);
   --rn-clr-background--pressed: var(--cosmic-pressed);
@@ -93,7 +98,7 @@
   --rn-clr-shadow-elevation-5: 0 1px 2px var(--cosmic-shadow);
   --rn-clr-shadow-elevation-50: 0 12px 24px var(--cosmic-shadow);
   --rn-clr-shadow-elevation-wip: 0 1px 4px var(--cosmic-shadow);
-  --rn-clr-shadow-menu: 0 4px 16px var(--cosmic-shadow);
+  --rn-clr-shadow-menu: var(--cosmic-shadow-menu);
   --rn-clr-shadow-modal: 0 8px 32px var(--cosmic-shadow);
   --rn-clr-white-hsl: var(--cosmic-white-hsl);
 }

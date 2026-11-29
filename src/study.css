@@ -1,114 +1,90 @@
-.rn-queue {
-  background-color: var(--cosmic-page);
-}
-
 .rn-queue-container {
   background-color: var(--cosmic-sidebar);
 }
 
-.rn-queue__top-bar,
-.queue__title {
-  background-color: var(--cosmic-page);
-  color: var(--cosmic-text);
+.queue-checkpoint-sheet-bg.queue-checkpoint-sheet-bg {
+  background-color: var(--cosmic-sidebar);
+  background-image: none;
 }
 
 .queue__close-button:where(
   :not(.queue-beautiful-page-background--mobile-device *)
 ),
-.rn-close-button {
-  background-color: var(--cosmic-raised);
-  color: var(--cosmic-text);
-}
-
+.rn-close-button,
 .queue__progress-bar {
   background-color: var(--cosmic-raised);
+}
+
+.rn-close-button {
+  color: var(--cosmic-text);
 }
 
 .rn-queue__card-counter,
 .queue__badge {
   background-color: var(--cosmic-raised);
-  color: var(--cosmic-text-2);
   border-radius: var(--cosmic-radius-s);
-}
-
-.queue-message,
-.queue-message--no-cards,
-.queue-message--loading,
-.queue-message--checkpoint,
-.queue-message--no-rem,
-.queue-message--cleared,
-.queue-message--daily-target-checkpoint {
-  background-color: var(--cosmic-page);
-  color: var(--cosmic-text);
-}
-
-.rn-queue__answer-btn,
-.rn-queue__answer-btn--too-soon {
-  background-color: var(--cosmic-raised);
-  color: var(--cosmic-text);
-  border-color: var(--cosmic-divider);
-}
-
-:is(.rn-queue-rem, .rn-question-rem):where(
-  :not(.queue-beautiful-page-background--mobile-device *)
-) {
-  background-color: var(--cosmic-page);
-  color: var(--cosmic-text);
-}
-
-.rn-fill-in-blank,
-.rn-fill-in-blank--unrevealed {
-  background-color: var(--cosmic-accent-soft);
-  color: var(--cosmic-text);
+  color: var(--cosmic-text-2);
 }
 
 .rn-flashcard-delimiter {
   color: var(--cosmic-text-3);
 }
 
-.rn-flashcards-edit,
-.rn-flashcards-page-container,
-.rn-deck-list {
-  background-color: var(--cosmic-page);
-  color: var(--cosmic-text);
-}
-
-.rn-flashcards-page-container [class*="bg-[#506cf7]"],
-.rn-flashcards-page-container [class*="bg-[#5098ff]"],
-.rn-flashcards-page-container [class*="bg-[#004ef1]"],
-.rn-flashcards-page-container [class*="bg-[#002d8b]"] {
+.rn-flashcards-page-container
+  :is(
+    [class*="bg-[#506cf7]"],
+    [class*="bg-[#5098ff]"],
+    [class*="bg-[#004ef1]"],
+    [class*="bg-[#002d8b]"]
+  ),
+.rn-study-deck-btn:not(:has([data-test="Document Queue Progress Display"])),
+.rn-queue__show-answer-btn {
   background-color: var(--cosmic-accent);
   color: var(--cosmic-on-accent);
 }
 
-.rn-study-deck-btn:not(:has([data-test="Document Queue Progress Display"])) {
-  background-color: var(--cosmic-accent);
-  color: var(--cosmic-on-accent);
+.rn-queue__show-answer-btn {
+  border-radius: var(--cosmic-radius-s);
 }
 
 .rn-study-deck-btn:has([data-test="Document Queue Progress Display"]) {
-  background: transparent;
+  background-color: transparent;
   color: inherit;
+}
+
+.rn-queue__answer-btn,
+.rn-queue__answer-btn--too-soon {
+  background-color: var(--cosmic-raised);
+  border-color: var(--cosmic-divider);
 }
 
 .rn-queue__answer-btn--forgotten,
 .queue-beautiful-page-background--mobile-device
   [data-beautiful-grade="Forgot"] {
   --cosmic-rating: var(--cosmic-red);
-  --cosmic-rating-surface: var(--cosmic-red-soft);
+  --cosmic-rating-soft: var(--cosmic-red-soft);
+  --cosmic-rating-mid: var(--cosmic-red-mid);
 }
 
 .rn-queue__answer-btn--with-effort,
 .rn-queue__answer-btn--partial,
 .queue-beautiful-page-background--mobile-device [data-beautiful-grade="Hard"] {
   --cosmic-rating: var(--cosmic-orange);
-  --cosmic-rating-surface: var(--cosmic-orange-soft);
+  --cosmic-rating-soft: var(--cosmic-orange-soft);
+  --cosmic-rating-mid: var(--cosmic-orange-mid);
 }
 
 .rn-queue__answer-btn--immediately,
 .queue-beautiful-page-background--mobile-device [data-beautiful-grade="Solid"] {
   --cosmic-rating: var(--cosmic-green);
-  --cosmic-rating-surface: var(--cosmic-green-soft);
+  --cosmic-rating-soft: var(--cosmic-green-soft);
+  --cosmic-rating-mid: var(--cosmic-green-mid);
+}
+
+.queue-beautiful-page-background--mobile-device [data-beautiful-grade="Easy"] {
+  --cosmic-rating: var(--cosmic-accent);
+  --cosmic-rating-soft: var(--cosmic-accent-soft);
+  --cosmic-rating-mid: var(--cosmic-accent-mid);
 }
 
 :is(
@@ -117,9 +93,9 @@
   .rn-queue__answer-btn--partial,
   .rn-queue__answer-btn--immediately
 ) {
-  background: var(--cosmic-rating-surface);
-  color: var(--cosmic-rating);
+  background-color: var(--cosmic-rating-soft);
   border-color: var(--cosmic-rating);
+  color: var(--cosmic-rating);
 }
 
 :is(
@@ -128,42 +104,27 @@
     .rn-queue__answer-btn--partial,
     .rn-queue__answer-btn--immediately
   ).rn-button:hover:not(:disabled) {
-  background: color-mix(
-    in srgb,
-    var(--cosmic-rating) 8%,
-    var(--cosmic-rating-surface)
-  );
-  color: var(--cosmic-rating);
-}
-
-.rn-queue__show-answer-btn {
-  background-color: var(--cosmic-accent);
-  color: var(--cosmic-on-accent);
-  border-radius: var(--cosmic-radius-s);
-}
-
-.queue-checkpoint-sheet-bg.queue-checkpoint-sheet-bg {
-  background: var(--cosmic-sidebar);
+  background-color: var(--cosmic-rating-mid);
 }
 
 .ai-grade-right-answer.ai-grade-right-answer,
 .ai-grade-right-answer-container-background.ai-grade-right-answer-container-background {
-  background: var(--cosmic-green-soft);
-  color: var(--cosmic-green);
+  background-color: var(--cosmic-green-soft);
   border-color: var(--cosmic-green);
+  color: var(--cosmic-green);
+}
+
+.ai-grade-partial-answer.ai-grade-partial-answer {
+  background-color: var(--cosmic-orange-soft);
+  border-color: var(--cosmic-orange);
+  color: var(--cosmic-orange);
 }
 
 .ai-grade-wrong-answer.ai-grade-wrong-answer,
 .ai-grade-wrong-answer-container-background.ai-grade-wrong-answer-container-background {
-  background: var(--cosmic-red-soft);
-  color: var(--cosmic-red);
+  background-color: var(--cosmic-red-soft);
   border-color: var(--cosmic-red);
-}
-
-.ai-grade-partial-answer.ai-grade-partial-answer {
-  background: var(--cosmic-orange-soft);
-  color: var(--cosmic-orange);
-  border-color: var(--cosmic-orange);
+  color: var(--cosmic-red);
 }
 
 @media (width <= 48em) {
@@ -174,18 +135,11 @@
   .rn-queue-container .rn-queue {
     background-color: var(--cosmic-raised);
   }
-
-  .rn-queue
-    :is(.rn-queue-rem, .rn-question-rem):where(:not(.has-highlight-color)) {
-    background-color: transparent;
-  }
 }
 
 body.queue-beautiful-system-area-background,
-.queue-beautiful-page-background.queue-beautiful-page-background--mobile-device,
-.queue--mobile
-  .queue-beautiful-page-background--native-edge-to-edge.queue-beautiful-page-background--solid::after {
-  background: var(--cosmic-page);
+.queue-beautiful-page-background.queue-beautiful-page-background--mobile-device {
+  background-color: var(--cosmic-page);
 }
 
 .queue-beautiful-page-background--mobile-device .rn-queue-container {
@@ -220,16 +174,11 @@ body.queue-beautiful-system-area-background,
   background-color: var(--cosmic-border);
 }
 
-.queue-beautiful-page-background--mobile-device [data-beautiful-grade="Easy"] {
-  --cosmic-rating: var(--cosmic-accent);
-  --cosmic-rating-surface: var(--cosmic-accent-soft);
-}
-
 .queue-beautiful-page-background--mobile-device
   .rn-queue__answer-btn.beautiful-queue-grade-button--mobile-surface[data-beautiful-grade]:not(
     :where(:active, :disabled)
   ) {
-  background-color: var(--cosmic-rating-surface);
+  background-color: var(--cosmic-rating-soft);
   border-color: var(--cosmic-rating);
 }
 
