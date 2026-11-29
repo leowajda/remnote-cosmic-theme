@@ -1,0 +1,18 @@
+:root,
+.light.light.light,
+.queue-beautiful-chrome-color-mode--light.queue-beautiful-chrome-color-mode--light,
+.queue-beautiful-fullscreen-bottom-controls--light-slide .beautiful-queue-newbie-tip.beautiful-queue-newbie-tip,
+.dark.dark.dark,
+.queue-beautiful-chrome-color-mode--dark.queue-beautiful-chrome-color-mode--dark,
+.queue-beautiful-fullscreen-bottom-controls--dark-slide .beautiful-queue-newbie-tip.beautiful-queue-newbie-tip {
+  --cosmic-accent-soft: color-mix(in srgb, var(--cosmic-accent) var(--cosmic-step-5), var(--cosmic-page));
+  --cosmic-accent-mid: color-mix(in srgb, var(--cosmic-accent) var(--cosmic-step-10), var(--cosmic-page));
+  --cosmic-green-soft: color-mix(in srgb, var(--cosmic-green) var(--cosmic-step-5), var(--cosmic-page));
+  --cosmic-green-mid: color-mix(in srgb, var(--cosmic-green) var(--cosmic-step-10), var(--cosmic-page));
+  --cosmic-orange-soft: color-mix(in srgb, var(--cosmic-orange) var(--cosmic-step-5), var(--cosmic-page));
+  --cosmic-orange-mid: color-mix(in srgb, var(--cosmic-orange) var(--cosmic-step-10), var(--cosmic-page));
+  --cosmic-red-soft: color-mix(in srgb, var(--cosmic-red) var(--cosmic-step-5), var(--cosmic-page));
+  --cosmic-red-mid: color-mix(in srgb, var(--cosmic-red) var(--cosmic-step-10), var(--cosmic-page));
+  --cosmic-focus: 2px solid var(--cosmic-accent);
+  --cosmic-shadow-menu: 0 4px 16px var(--cosmic-shadow);
+}
