@@ -1,0 +1,32 @@
+name: Release
+on:
+  push:
+    tags: ["v*"]
+permissions: {}
+jobs:
+  publish:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .node-version
+          package-manager-cache: false
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Check that the tag matches the manifest version
+        run: |
+          version=$(jq -r '.version | "v\(.major).\(.minor).\(.patch)"' manifest.json)
+          if [ "$GITHUB_REF_NAME" != "$version" ]; then
+            echo "::error file=manifest.json,title=Version mismatch::The tag is $GITHUB_REF_NAME, but manifest.json has $version."
+            exit 1
+          fi
+      - run: npm run check
+      - run: npm run build
+      - run: gh release create "$GITHUB_REF_NAME" dist/cosmic.zip --generate-notes --verify-tag
+        env:
+          GH_TOKEN: ${{ github.token }}
