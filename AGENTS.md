@@ -1,21 +1,8 @@
 # Agent guide
 
-COSMIC is a RemNote theme: one CSS file that sets RemNote's color tokens and paints some of its components.
+COSMIC is a RemNote theme: one CSS file that sets RemNote's color variables and paints some of its components.
 
-Keep changes small. Use Conventional Commits. Keep the release ID `cosmic-dark`. Use low-cost agents for bounded tasks. Check visual changes against RemNote's own styles and markup.
-
-The CSS has four rules, and `npm run check` enforces them:
-
-- A role is a stored color. Only `tokens/roles.css` stores colors.
-- Each other color is a role, or a mix of two roles, in `tokens/`.
-- A component in `src/` sets paint only (color, radius, shadow) and reads roles only.
-- A selector in `src/core/` uses RemNote's `rn-` classes only. Each other selector is in `src/patches/`.
-
-`npm run build` joins `tokens/`, `src/core/` and `src/patches/` in this sequence, and makes `dist/cosmic.zip`. The repository does not check RemNote: fix a RemNote change when a user reports it.
-
-To release, change the version in `manifest.json`. The merge to `master` makes the tag and the GitHub Release with the ZIP.
-
-The diagram shows the repository. Each `%%` line gives the documentation of the tool that the next lines name.
+The diagram is the guide. Each `##` text gives a purpose or a rule, and `npm run check` enforces the rules. Each `%%` line gives the documentation of the tool that the next lines name.
 
 ```mermaid
 ---
@@ -40,27 +27,29 @@ treeView-beta
         dependabot.yml ## daily updates from Dependabot
         zizmor.yml
     %% RemNote themes: https://plugins.remnote.com/custom-css
-    src/ :::highlight ## component CSS: paint only, roles only
-        core/ ## selectors with the `rn-` classes that RemNote offers to themes
+    src/ :::highlight ## the theme: the build joins colors, core, patches in this sequence
+        %% color-mix: https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/color_value/color-mix
+        %% relative colors: https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Colors/Using_relative_colors
+        colors/ ## each color is a base color, or a mix of two COSMIC colors
+            base.css ## the only colors written as numbers, one block for each mode
+            mixes.css ## COSMIC colors made from base colors
+            remnote.css ## the color variables of RemNote, each set to a COSMIC color
+        core/ ## paint only, COSMIC colors only, selectors with the rn- classes of RemNote only
             "*.css"
-        patches/ ## selectors with other hooks: a RemNote change can break them
+        patches/ ## paint only, COSMIC colors only, selectors with other hooks that a RemNote change can break
             "*.css"
     %% Node test runner: https://nodejs.org/api/test.html
-    test/ ## coverage and form of the tokens, contrast, repetition
-        remnote-tokens.json ## color tokens of one RemNote version
+    test/ ## coverage and form of the colors, contrast, repetition
+        remnote-tokens.json ## color variables of one RemNote version
         theme.test.mjs ## run by the Node test runner
-    %% color-mix: https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/color_value/color-mix
-    %% relative colors: https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Colors/Using_relative_colors
-    tokens/ :::highlight ## a color is a role, or a mix of two roles
-        palette.css ## RemNote palette, not documented: each step is a mix of two roles
-        roles.css ## the only stored colors, one block for each mode
-        semantic.css ## derived roles and the documented RemNote color tokens
     AGENTS.md
     %% Marketplace: https://plugins.remnote.com/advanced/submitting_plugins
     README.md ## theme page in the Marketplace
     commitlint.config.mjs
     %% RemNote manifest: https://plugins.remnote.com/advanced/manifest
-    manifest.json ## RemNote manifest
-    package.json ## npm scripts: format, check, build
-    stylelint.config.mjs ## the rules for tokens and components
+    manifest.json ## RemNote manifest: a new version makes a release
+    package.json ## npm scripts: format, check, build makes dist/cosmic.zip
+    stylelint.config.mjs ## the rules for the colors and the components
 ```
+
+Keep changes small. Use Conventional Commits. Keep the release ID `cosmic-dark`. Use low-cost agents for bounded tasks. Check visual changes against RemNote's own styles and markup. The repository does not check RemNote: fix a RemNote change when a user reports it.
