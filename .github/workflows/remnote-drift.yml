@@ -18,7 +18,6 @@ jobs:
           node-version-file: .node-version
           cache: npm
       - run: npm ci --ignore-scripts --no-audit --no-fund
-      - run: sudo apt-get install --yes --no-install-recommends ripgrep
       - name: Download the latest RemNote desktop release
         working-directory: ${{ runner.temp }}
         run: |
@@ -28,9 +27,7 @@ jobs:
           chmod +x remnote.AppImage
           ./remnote.AppImage --appimage-extract resources/app.asar > /dev/null
       - name: Regenerate the contract
-        run: npm run contract
-        env:
-          REMNOTE_ASAR: ${{ runner.temp }}/squashfs-root/resources/app.asar
+        run: npm run contract -- "$RUNNER_TEMP/squashfs-root/resources/app.asar"
       - name: Check the theme against the new contract
         run: npm run check
       - name: Fail when tokens, properties, or classes changed
