@@ -1,8 +1,3 @@
-.rn-all-notes {
-  background-color: var(--cosmic-page);
-  color: var(--cosmic-text);
-}
-
 .rn-all-notes__row:hover {
   background-color: var(--cosmic-hover);
 }
@@ -13,22 +8,17 @@
 }
 
 .rn-all-notes__row:has(:focus-visible) {
-  outline: 2px solid var(--cosmic-accent);
+  outline: var(--cosmic-focus);
   outline-offset: -2px;
 }
 
-.rn-all-notes__row__date {
-  color: var(--cosmic-text-2);
-}
-
+.rn-all-notes__row__date,
 .rn-all-notes .rn-all-notes-filter-tab {
-  background-color: var(--cosmic-sidebar);
   color: var(--cosmic-text-2);
 }
 
 .rn-all-notes .rn-all-notes-filter-tab:hover {
   background-color: var(--cosmic-hover);
-  color: var(--cosmic-text);
 }
 
 .rn-all-notes .rn-all-notes-filter-tab--selected {
@@ -42,31 +32,12 @@
 }
 
 .rn-all-notes
-  :has(> [data-test="all-notes-quick-filters"])
-  ~ .pointer-events-none {
-  display: none;
-}
-
-.rn-all-notes
-  :has(> [data-test="Horizontal Scroll Right Button"])
-  > .no-horizontal-scroll {
-  margin-right: 40px;
-}
-
-.rn-all-notes
-  :has(> [data-test="Horizontal Scroll Left Button"])
-  > .no-horizontal-scroll {
-  margin-left: 40px;
-}
-
-.rn-all-notes
   :is(
     [data-test="Horizontal Scroll Right Button"],
     [data-test="Horizontal Scroll Left Button"]
   ) {
-  background: var(--cosmic-raised);
+  background-color: var(--cosmic-raised);
   border-color: var(--cosmic-border);
-  color: var(--cosmic-text);
 }
 
 .rn-all-notes
@@ -74,7 +45,7 @@
     [data-test="Horizontal Scroll Right Button"],
     [data-test="Horizontal Scroll Left Button"]
   ):hover {
-  background: var(--cosmic-hover);
+  background-color: var(--cosmic-hover);
 }
 
 .rn-all-notes
@@ -82,7 +53,7 @@
     [data-test="Horizontal Scroll Right Button"],
     [data-test="Horizontal Scroll Left Button"]
   ):focus-visible {
-  outline: 2px solid var(--cosmic-accent);
+  outline: var(--cosmic-focus);
   outline-offset: -3px;
 }
 
@@ -91,50 +62,6 @@
   opacity: 1;
 }
 
-.rn-all-notes
-  .overflow-clip:has(
-    [data-test="Get Started Empty State Type Your Flashcards Button"]
-  ),
-.rn-all-notes :where(.w-10.h-10):has(> span[data-icon]),
-.rn-all-notes [data-test="Get Started Empty State Type Your Flashcards Button"],
-.rn-all-notes
-  [data-test="Get Started Empty State Type Your Flashcards Button"]
-  + div {
-  position: relative;
-  isolation: isolate;
-}
-
-.rn-all-notes
-  .overflow-clip:has(
-    [data-test="Get Started Empty State Type Your Flashcards Button"]
-  )
-  > .absolute {
-  display: none;
-}
-
-.rn-all-notes
-  .overflow-clip:has(
-    [data-test="Get Started Empty State Type Your Flashcards Button"]
-  )::before,
-.rn-all-notes :where(.w-10.h-10):has(> span[data-icon])::before,
-.rn-all-notes
-  [data-test="Get Started Empty State Type Your Flashcards Button"]::before,
-.rn-all-notes
-  [data-test="Get Started Empty State Type Your Flashcards Button"]
-  + div::before {
-  content: "";
-  position: absolute;
-  z-index: -1;
-  inset: 0;
-  border-radius: inherit;
-  background: var(--cosmic-sidebar);
-  pointer-events: none;
-}
-
-.rn-all-notes
-  [data-test="Get Started Empty State Type Your Flashcards Button"]::before,
-.rn-all-notes
-  [data-test="Get Started Empty State Type Your Flashcards Button"]
-  + div::before {
-  background: var(--cosmic-raised);
+.rn-all-notes svg[data-icon="all-filter"] [fill^="url("] {
+  fill: currentcolor;
 }

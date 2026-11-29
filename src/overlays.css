@@ -1,30 +1,27 @@
 div[data-cy="omnibar"],
+[id="search-results__list"],
 .rn-clr-shadow-menu,
 .rn-popup,
-.rn-popup-background,
 .rn-popup__content,
+.flashcard-preview-wrapper .rn-popup__content.rn-popup__content,
 .rn-dialog,
-.rn-dialog-background,
 .rn-floating-toolbar,
 .rn-doc-menu,
 .rn-paste-popup,
-.rn-sort-popup {
+.rn-sort-popup,
+.rn-toast-container {
   background-color: var(--cosmic-overlay);
-  color: var(--cosmic-text);
+}
+
+.rn-popup__content,
+.rn-dialog,
+.rn-floating-toolbar {
+  border-radius: var(--cosmic-radius-m);
+  box-shadow: var(--cosmic-shadow-menu);
 }
 
 .rn-background-toolbar {
   background-color: var(--cosmic-raised);
-}
-
-[id="search-results__list"] {
-  background-color: var(--cosmic-overlay);
-}
-
-[id="search-results__list"],
-[id="search-results__controls"],
-[id="search-results__no-results"] {
-  color: var(--cosmic-text);
 }
 
 [id="search-results__list"] .rn-clr-background--hovered,
@@ -35,7 +32,7 @@ div[data-cy="omnibar"],
 }
 
 [id="search-results__list"] [data-cmdopt-selected="true"] {
-  outline: 2px solid var(--cosmic-accent);
+  outline: var(--cosmic-focus);
   outline-offset: -2px;
 }
 
@@ -43,44 +40,18 @@ div[data-cy="omnibar"],
   border-bottom-color: var(--cosmic-accent);
 }
 
-.rn-toast-container {
-  background-color: var(--cosmic-overlay);
-  color: var(--cosmic-text);
-}
-
-.rn-floating-toolbar-wrapper {
-  background-color: transparent;
-}
-
-.rn-dialog-overlay {
-  background-color: var(--rn-clr-background-overlay-dark);
-}
-
-.rn-popup__content,
-.rn-dialog,
-.rn-floating-toolbar {
-  border-radius: var(--cosmic-radius-m);
-  box-shadow: var(--rn-clr-shadow-menu);
-}
-
-.rn-tooltip.rn-tooltip {
-  --rn-tooltip-background: var(--cosmic-overlay);
-  --rn-tooltip-border: var(--cosmic-divider);
-
-  background: var(--cosmic-overlay);
-  color: var(--cosmic-text);
-  border-color: var(--cosmic-divider);
-}
-
+.rn-tooltip.rn-tooltip,
 .rn-tooltip.rn-tooltip .tippy-arrow {
   --rn-tooltip-background: var(--cosmic-overlay);
   --rn-tooltip-border: var(--cosmic-divider);
 }
 
-.rn-tooltip .text-cyan-70 {
-  color: var(--cosmic-text);
+.rn-tooltip.rn-tooltip {
+  background-color: var(--cosmic-overlay);
+  background-image: none;
+  border-color: var(--cosmic-divider);
 }
 
-.flashcard-preview-wrapper .rn-popup__content.rn-popup__content {
-  background: var(--cosmic-overlay);
+.rn-tooltip .text-cyan-70 {
+  color: var(--cosmic-text);
 }

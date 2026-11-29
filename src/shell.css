@@ -1,6 +1,9 @@
 [id="document-sidebar"],
 .rn-sidebar,
-.rn-document-sidebar {
+.rn-document-sidebar,
+.rn-left-sidebar-onboarding,
+.rn-left-sidebar-onboarding-search-box,
+.rn-left-sidebar-tutorial-goal {
   background-color: var(--cosmic-sidebar);
 }
 
@@ -10,8 +13,8 @@
   --rn-clr-content-secondary: var(--cosmic-accent);
 
   background-color: var(--cosmic-accent-soft);
-  color: var(--cosmic-accent);
   border-radius: var(--cosmic-radius-s);
+  color: var(--cosmic-accent);
 }
 
 .rn-document-sidebar__top-link.rn-clr-background-light-accent:hover,
@@ -24,67 +27,31 @@
   color: var(--cosmic-text-2);
 }
 
-.rn-sidebar
-  [data-test="Document Sidebar Bottom Upgrade To Pro Link"]
-  .text-purple-50 {
-  color: var(--cosmic-text-2);
-}
-
 [id="document-sidebar__account-capsule"],
 .rn-account-capsule {
   background-color: var(--cosmic-raised);
   border-radius: var(--cosmic-radius-s);
-  color: var(--cosmic-text);
 }
 
-.rn-pane__top-bar,
-.rn-pane__body,
-.top-bar-container,
-.rn-sticky-header {
-  background-color: var(--cosmic-page);
-}
-
-.mosaic-tile {
-  border-color: var(--cosmic-divider);
-}
-
-.rn-divider {
-  background-color: var(--cosmic-divider);
-}
-
-.rn-doc-header,
-.rn-document-wrapper,
-.rn-pane,
-.rn-fast-rem-container,
-.rn-fast-rem-editor-container {
-  background-color: var(--cosmic-page);
-}
-
+.rn-sidebar
+  [data-test="Document Sidebar Bottom Upgrade To Pro Link"]
+  .text-purple-50,
 .rn-date-header-item,
 .rn-day-with-rem {
   color: var(--cosmic-text-2);
 }
 
-.rn-sidebar-flashcards-link,
-.rn-document-preview {
+.rn-mobile-sync-status {
   color: var(--cosmic-text);
 }
 
+.rn-divider,
 .rn-column-resize-handle {
   background-color: var(--cosmic-divider);
 }
 
-.rn-left-sidebar-onboarding,
-.rn-left-sidebar-onboarding-search-box,
-.rn-left-sidebar-tutorial-goal {
-  background-color: var(--cosmic-sidebar);
-  color: var(--cosmic-text);
-}
-
-.rn-page-header-mobile,
-.rn-mobile-sync-status {
-  background-color: var(--cosmic-page);
-  color: var(--cosmic-text);
+.mosaic-tile {
+  border-color: var(--cosmic-divider);
 }
 
 .border-t:has(> .grid > [data-test="Go home"]) {

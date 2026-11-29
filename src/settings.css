@@ -1,39 +1,35 @@
-.rn-settings,
-.rn-settings__content__top-bar {
-  background-color: var(--cosmic-page);
-  color: var(--cosmic-text);
-}
-
-.rn-settings__sidebar {
+.rn-settings__sidebar,
+.rn-plugin-sidebar,
+.rn-plugin-list,
+.rn-plugin,
+.rn-card {
   background-color: var(--cosmic-sidebar);
-  color: var(--cosmic-text);
 }
 
 .rn-settings__link {
-  color: var(--cosmic-text);
   border-radius: var(--cosmic-radius-s);
+  color: var(--cosmic-text);
+}
+
+.rn-settings__link:hover {
+  background-color: var(--cosmic-hover);
 }
 
 .rn-settings__link.rn-clr-content-accent,
 .rn-settings__link.rn-clr-content-primary,
 .rn-settings__link[aria-current="page"] {
-  background: var(--cosmic-accent-soft);
+  background-color: var(--cosmic-accent-soft);
   color: var(--cosmic-accent);
-}
-
-.rn-settings__link:hover {
-  background: var(--cosmic-hover);
-}
-
-.rn-settings .rn-settings__link > .group-hover\:bg-gray-10 {
-  background: transparent;
 }
 
 .rn-settings__link.rn-clr-content-accent:hover,
 .rn-settings__link.rn-clr-content-primary:hover,
 .rn-settings__link[aria-current="page"]:hover {
-  background: var(--cosmic-accent-mid);
-  color: var(--cosmic-accent);
+  background-color: var(--cosmic-accent-mid);
+}
+
+.rn-settings .rn-settings__link > .group-hover\:bg-gray-10 {
+  background-color: transparent;
 }
 
 .rn-settings input::placeholder {
@@ -41,27 +37,14 @@
   opacity: 1;
 }
 
-.light .rn-settings :where(.border-gray-10, .border-gray-15:not(.rn-button)) {
+.rn-settings .border-gray-10,
+.rn-settings .border-gray-15:not(.rn-button) {
   border-color: var(--cosmic-divider);
 }
 
-.light .rn-settings button:where(.rounded-full.border-gray-20) {
+.rn-settings button.rounded-full.border-gray-20 {
   background-color: var(--cosmic-raised);
   border-color: var(--cosmic-border);
-}
-
-.rn-settings button:has(> sub) > .relative > .absolute {
-  display: none;
-}
-
-.rn-settings button:has(> sub) > .relative {
-  outline: 1px solid var(--cosmic-divider);
-  outline-offset: -1px;
-}
-
-.rn-settings button:has(> sub.rn-clr-content-primary) > .relative {
-  outline: 2px solid var(--cosmic-accent);
-  outline-offset: -2px;
 }
 
 .rn-nav-tab-button {
@@ -70,19 +53,6 @@
 
 .rn-nav-tab-button[aria-selected="true"],
 .rn-nav-tab-button.rn-clr-content-accent {
-  color: var(--cosmic-accent);
   border-bottom-color: var(--cosmic-accent);
-}
-
-.rn-plugin-sidebar,
-.rn-plugin-list,
-.rn-plugin,
-.rn-card {
-  background-color: var(--cosmic-sidebar);
-  color: var(--cosmic-text);
-}
-
-.rn-plugin-root,
-.rn-plugin-logo {
-  color: var(--cosmic-text);
+  color: var(--cosmic-accent);
 }
