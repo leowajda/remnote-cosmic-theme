@@ -13,6 +13,8 @@ The CSS has four rules, and `npm run check` enforces them:
 
 `npm run build` joins `tokens/`, `src/core/` and `src/patches/` in this sequence, and makes `dist/cosmic.zip`. The repository does not check RemNote: fix a RemNote change when a user reports it.
 
+To release, change the version in `manifest.json`. The merge to `master` makes the tag and the GitHub Release with the ZIP.
+
 The diagram shows the repository. Each `%%` line gives the documentation of the tool that the next lines name.
 
 ```mermaid
@@ -33,7 +35,7 @@ treeView-beta
             ci.yml ## runs Prettier, Stylelint, the tests, actionlint, zizmor, commitlint
             dependabot-auto-merge.yml
             %% GitHub Release: https://cli.github.com/manual/gh_release_create
-            release.yml ## publishes a GitHub Release from a version tag
+            release.yml ## publishes a GitHub Release when master gets a new manifest version
         %% Dependabot: https://docs.github.com/en/code-security/dependabot/working-with-dependabot/dependabot-options-reference
         dependabot.yml ## daily updates from Dependabot
         zizmor.yml

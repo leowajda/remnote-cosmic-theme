@@ -1,7 +1,8 @@
 name: Release
 on:
   push:
-    tags: ["v*"]
+    branches: [master]
+    paths: [manifest.json]
 permissions: {}
 jobs:
   publish:
@@ -18,15 +19,15 @@ jobs:
           node-version-file: .node-version
           package-manager-cache: false
       - run: npm ci --ignore-scripts --no-audit --no-fund
-      - name: Check that the tag matches the manifest version
-        run: |
-          version=$(jq -r '.version | "v\(.major).\(.minor).\(.patch)"' manifest.json)
-          if [ "$GITHUB_REF_NAME" != "$version" ]; then
-            echo "::error file=manifest.json,title=Version mismatch::The tag is $GITHUB_REF_NAME, but manifest.json has $version."
-            exit 1
-          fi
       - run: npm run check
       - run: npm run build
-      - run: gh release create "$GITHUB_REF_NAME" dist/cosmic.zip --generate-notes --verify-tag
+      - name: Publish the manifest version, if it has no release
+        run: |
+          tag=$(jq -r '.version | "v\(.major).\(.minor).\(.patch)"' manifest.json)
+          if gh release view "$tag" > /dev/null 2>&1; then
+            echo "::notice title=No new release::$tag has a release."
+          else
+            gh release create "$tag" dist/cosmic.zip --generate-notes --target "$GITHUB_SHA"
+          fi
         env:
           GH_TOKEN: ${{ github.token }}
