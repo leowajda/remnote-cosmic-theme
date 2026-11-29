@@ -16,13 +16,12 @@ treeView-beta
     %% GitHub Actions: https://docs.github.com/en/actions
     .github/ ## automation with GitHub Actions
         workflows/
-            %% Terrazzo: https://terrazzo.app/llms.txt
             %% Stylelint: https://stylelint.io/user-guide/rules
             %% Prettier: https://prettier.io/llms.txt
             %% actionlint: https://github.com/rhysd/actionlint/blob/main/docs/checks.md
             %% zizmor: https://docs.zizmor.sh/audits/
             %% commitlint: https://commitlint.js.org/llms.txt
-            ci.yml ## runs Terrazzo, Stylelint, Prettier, actionlint, zizmor, commitlint
+            ci.yml ## runs Prettier, Stylelint, the tests, actionlint, zizmor, commitlint
             contract.yml ## compares the contract with the latest RemNote release
             dependabot-auto-merge.yml
             %% GitHub Release: https://cli.github.com/manual/gh_release_create
@@ -35,13 +34,17 @@ treeView-beta
         %% asar: https://github.com/electron/asar
         extract.mjs ## reads the RemNote archive with asar
         remnote.json ## generated: tokens, properties, classes
-    src/ :::highlight ## component CSS, checked by Stylelint
+    src/ :::highlight ## component CSS, uses roles only
         "*.css"
-    %% DTCG: https://www.designtokens.org/tr/2025.10/format/
-    tokens/ :::highlight ## colors in DTCG format, built by Terrazzo
-        rn-clr.json ## RemNote semantic tokens
-        rn-colors.json ## RemNote palette tokens
-        roles.json ## COSMIC roles
+    %% Node test runner: https://nodejs.org/api/test.html
+    test/ ## coverage, form and contrast of the tokens
+        theme.test.mjs ## run by the Node test runner
+    %% color-mix: https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/color_value/color-mix
+    %% relative colors: https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Colors/Using_relative_colors
+    tokens/ :::highlight ## a color is a role, or a mix of two roles
+        palette.css ## RemNote palette, each step is a mix of two roles
+        roles.css ## the only stored colors, one block for each mode
+        semantic.css ## RemNote semantic tokens, each one is a role
     AGENTS.md
     %% Marketplace: https://plugins.remnote.com/advanced/submitting_plugins
     README.md ## theme page in the Marketplace
@@ -50,5 +53,4 @@ treeView-beta
     manifest.json ## RemNote manifest
     package.json ## npm scripts
     stylelint.config.mjs ## allows only roles and contract names
-    terrazzo.config.mjs ## coverage and contrast gates
 ```
