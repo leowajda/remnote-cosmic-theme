@@ -1,7 +1,5 @@
-.rn-omnibar,
 div[data-cy="omnibar"],
 .rn-clr-shadow-menu,
-.rn-menu,
 .rn-popup,
 .rn-popup-background,
 .rn-popup__content,
@@ -11,16 +9,16 @@ div[data-cy="omnibar"],
 .rn-doc-menu,
 .rn-paste-popup,
 .rn-sort-popup {
-  background-color: var(--cosmic-secondary);
+  background-color: var(--cosmic-overlay);
   color: var(--cosmic-text);
 }
 
 .rn-background-toolbar {
-  background-color: var(--cosmic-component);
+  background-color: var(--cosmic-raised);
 }
 
 [id="search-results__list"] {
-  background-color: var(--cosmic-secondary);
+  background-color: var(--cosmic-overlay);
 }
 
 [id="search-results__list"],
@@ -37,7 +35,7 @@ div[data-cy="omnibar"],
 }
 
 [id="search-results__list"] [data-cmdopt-selected="true"] {
-  outline: 2px solid var(--cosmic-focus);
+  outline: 2px solid var(--cosmic-accent);
   outline-offset: -2px;
 }
 
@@ -45,9 +43,8 @@ div[data-cy="omnibar"],
   border-bottom-color: var(--cosmic-accent);
 }
 
-.rn-toast,
 .rn-toast-container {
-  background-color: var(--cosmic-secondary);
+  background-color: var(--cosmic-overlay);
   color: var(--cosmic-text);
 }
 
@@ -59,13 +56,6 @@ div[data-cy="omnibar"],
   background-color: var(--rn-clr-background-overlay-dark);
 }
 
-.rn-search,
-.rn-ctrl-f {
-  background-color: var(--cosmic-secondary);
-  color: var(--cosmic-text);
-}
-
-.rn-menu,
 .rn-popup__content,
 .rn-dialog,
 .rn-floating-toolbar {
@@ -74,16 +64,16 @@ div[data-cy="omnibar"],
 }
 
 .rn-tooltip.rn-tooltip {
-  --rn-tooltip-background: var(--cosmic-secondary);
+  --rn-tooltip-background: var(--cosmic-overlay);
   --rn-tooltip-border: var(--cosmic-divider);
 
-  background: var(--cosmic-secondary);
+  background: var(--cosmic-overlay);
   color: var(--cosmic-text);
   border-color: var(--cosmic-divider);
 }
 
 .rn-tooltip.rn-tooltip .tippy-arrow {
-  --rn-tooltip-background: var(--cosmic-secondary);
+  --rn-tooltip-background: var(--cosmic-overlay);
   --rn-tooltip-border: var(--cosmic-divider);
 }
 
@@ -92,5 +82,5 @@ div[data-cy="omnibar"],
 }
 
 .flashcard-preview-wrapper .rn-popup__content.rn-popup__content {
-  background: var(--cosmic-secondary);
+  background: var(--cosmic-overlay);
 }

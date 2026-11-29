@@ -1,11 +1,11 @@
 .rn-settings,
 .rn-settings__content__top-bar {
-  background-color: var(--cosmic-bg);
+  background-color: var(--cosmic-page);
   color: var(--cosmic-text);
 }
 
 .rn-settings__sidebar {
-  background-color: var(--cosmic-primary);
+  background-color: var(--cosmic-sidebar);
   color: var(--cosmic-text);
 }
 
@@ -18,7 +18,7 @@
 .rn-settings__link.rn-clr-content-primary,
 .rn-settings__link[aria-current="page"] {
   background: var(--cosmic-accent-soft);
-  color: var(--cosmic-accent-text);
+  color: var(--cosmic-accent);
 }
 
 .rn-settings__link:hover {
@@ -33,7 +33,7 @@
 .rn-settings__link.rn-clr-content-primary:hover,
 .rn-settings__link[aria-current="page"]:hover {
   background: var(--cosmic-accent-mid);
-  color: var(--cosmic-accent-text);
+  color: var(--cosmic-accent);
 }
 
 .rn-settings input::placeholder {
@@ -46,7 +46,7 @@
 }
 
 .light .rn-settings button:where(.rounded-full.border-gray-20) {
-  background-color: var(--cosmic-component);
+  background-color: var(--cosmic-raised);
   border-color: var(--cosmic-border);
 }
 
@@ -70,15 +70,15 @@
 
 .rn-nav-tab-button[aria-selected="true"],
 .rn-nav-tab-button.rn-clr-content-accent {
-  color: var(--cosmic-accent-text);
-  border-bottom-color: var(--cosmic-accent-text);
+  color: var(--cosmic-accent);
+  border-bottom-color: var(--cosmic-accent);
 }
 
 .rn-plugin-sidebar,
 .rn-plugin-list,
 .rn-plugin,
 .rn-card {
-  background-color: var(--cosmic-bg-2);
+  background-color: var(--cosmic-sidebar);
   color: var(--cosmic-text);
 }
 

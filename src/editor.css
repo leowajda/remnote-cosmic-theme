@@ -1,7 +1,7 @@
 .rn-editor,
 .rn-editor-container,
 .rn-document {
-  background-color: var(--cosmic-bg);
+  background-color: var(--cosmic-page);
 }
 
 .rn-editor__rem__body__text {
@@ -9,7 +9,7 @@
 }
 
 .rn-doc-title {
-  color: var(--cosmic-text-bright);
+  color: var(--cosmic-text-strong);
 }
 
 .rn-rem-bullet,
@@ -23,9 +23,8 @@
   color: var(--cosmic-text-3);
 }
 
-.rn-tag,
-.rn-tag-container .rn-tag {
-  background-color: var(--cosmic-component);
+.rn-tag {
+  background-color: var(--cosmic-raised);
   color: var(--cosmic-text-2);
   border-radius: var(--cosmic-radius-s);
 }
@@ -33,14 +32,14 @@
 .rn-work-in-progress-rem,
 .rn-work-in-progress-tag,
 .rn-work-in-progress-portal {
-  background-color: var(--cosmic-component);
+  background-color: var(--cosmic-raised);
   color: var(--cosmic-text);
   border-radius: var(--cosmic-radius-xs);
 }
 
 .rn-rem-reference {
-  color: var(--cosmic-blue);
-  text-decoration-color: var(--cosmic-blue);
+  color: var(--cosmic-accent);
+  text-decoration-color: var(--cosmic-accent);
 }
 
 .rn-quote,
@@ -53,9 +52,8 @@
   color: var(--cosmic-text-3);
 }
 
-.rn-search-portal,
 .node-top-level-in-portal {
-  background-color: var(--cosmic-primary);
+  background-color: var(--cosmic-sidebar);
 }
 
 .TreeNode {
@@ -64,7 +62,7 @@
 
 .rn-code-node,
 .rn-code-node .EditorContainer {
-  background-color: var(--cosmic-bg-2);
+  background-color: var(--cosmic-sidebar);
 }
 
 .rn-code-node {
@@ -74,7 +72,7 @@
 .rn-code-node__toolbox,
 .rn-code-node__copy-button,
 .rn-code-node__change-language-dropdown {
-  background-color: var(--cosmic-component);
+  background-color: var(--cosmic-raised);
   color: var(--cosmic-text-2);
 }
 
@@ -84,7 +82,7 @@
 }
 
 .rn-cloze-button {
-  color: var(--cosmic-accent-text);
+  color: var(--cosmic-accent);
 }
 
 .rn-field-value-renderer,
@@ -96,11 +94,7 @@
 }
 
 .rn-highlight-reference {
-  color: var(--cosmic-blue);
-}
-
-.rn-search-portal {
-  border-radius: var(--cosmic-radius-s);
+  color: var(--cosmic-accent);
 }
 
 .rn-editor-divider,
@@ -110,7 +104,6 @@
 
 .rn-add-document-to-folder,
 .rn-practice-rem-in-this-folder,
-.rn-edit-later,
 .rn-list-card-remaining-items,
 .rn-rem-stack-arrow,
 .rn-list-number-wrapper {

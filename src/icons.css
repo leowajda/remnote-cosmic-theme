@@ -26,7 +26,7 @@ svg[data-icon="rem-document-light"] path[fill="#FCFCFF"],
 svg[data-icon="rem-folder-light"] path[fill="#FCFCFF"],
 svg[data-icon="rem-pdf-light"] path[fill="#FCFCFF"],
 svg[data-icon="rem-top-level-rem-light"] path[fill="#FCFCFF"] {
-  fill: var(--cosmic-primary);
+  fill: var(--cosmic-sidebar);
 }
 
 svg[data-icon="rem-document-dark"] path[stroke="#53535B"],

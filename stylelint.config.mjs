@@ -1,32 +1,51 @@
+import { readFileSync } from "node:fs";
+
+const contract = JSON.parse(readFileSync("contract/remnote.json", "utf8"));
+const oneOf = (names) =>
+  names.map((name) => name.replace(/[.*+?^$()|[\]{}\\]/g, "\\$&")).join("|");
+const hostProperties = oneOf(contract.properties.map((name) => name.slice(2)));
+const hostClasses = oneOf(contract.classes);
+const tokenSheets = ["dist/tokens.light.css", "dist/tokens.dark.css"];
+
 export default {
   extends: ["stylelint-config-standard"],
-  referenceFiles: ["src/tokens.css", "src/remnote.css"],
-  overrides: [
-    { files: ["src/tokens.css"], rules: { "color-no-hex": null } },
-    {
-      files: ["src/components/**/*.css"],
-      rules: {
-        "value-type-custom-property-required-list": [
-          ["color"],
-          { ignoreValues: ["transparent", "currentcolor"] },
-        ],
-      },
-    },
-  ],
+  referenceFiles: tokenSheets,
   rules: {
     "at-rule-disallowed-list": ["import"],
+    "color-no-hex": true,
+    "comment-pattern": "^$",
+    "custom-property-pattern": [
+      "^(cosmic-[a-z0-9-]+|" + hostProperties + ")$",
+      { message: "Use a --cosmic-* role or a property from the contract" },
+    ],
     "declaration-no-important": true,
-    "no-unknown-custom-properties": true,
+    "declaration-property-value-no-unknown": true,
     "function-disallowed-list": [
       "/^(repeating-)?(linear|radial|conic)-gradient$/",
     ],
-    "selector-max-specificity": "0,4,1",
-    "selector-max-id": 0,
-    "color-no-hex": true,
-    "custom-property-pattern":
-      "^(cosmic|rn)-[a-z0-9-]+$|^(current-background-color|tw-bg-opacity-highlight|beautiful-queue-(box-bg|mobile-back-stack-card-bg|mobile-surface-border)|bg-(cyan|mint|orange|purple|red|yellow)-20|highlight-color-(blue|brown|gray|green|orange|pink|purple|red|teal|yellow))$",
-    "selector-class-pattern": null,
     "no-descending-specificity": true,
-    "declaration-property-value-no-unknown": true,
+    "no-unknown-custom-properties": true,
+    "selector-class-pattern": [
+      "^(?:(?!rn-).*|" + hostClasses + ")$",
+      { message: "This rn-* class is not in the contract" },
+    ],
+    "selector-max-id": 0,
+    "selector-max-specificity": "0,4,1",
+    "value-type-custom-property-required-list": [
+      ["color"],
+      { ignoreValues: ["transparent", "currentcolor"] },
+    ],
   },
+  overrides: [
+    {
+      files: tokenSheets,
+      rules: {
+        "comment-pattern": null,
+        "custom-property-empty-line-before": null,
+        "no-unknown-custom-properties": null,
+        "selector-max-specificity": null,
+        "value-type-custom-property-required-list": null,
+      },
+    },
+  ],
 };
