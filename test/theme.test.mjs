@@ -16,7 +16,7 @@ const blocks = (path) =>
     }),
   );
 
-const contract = JSON.parse(read("contract/remnote.json"));
+const remnote = JSON.parse(read("test/remnote-tokens.json"));
 const [shared, light, dark] = blocks("tokens/roles.css");
 const [palette] = blocks("tokens/palette.css");
 const [semantic] = blocks("tokens/semantic.css");
@@ -64,10 +64,10 @@ const contrast = (foreground, background, mode) => {
 };
 
 const accentFamilies = ["blue", "cyan", "primary"];
-const paletteNames = contract.tokens.filter((name) =>
+const paletteNames = remnote.tokens.filter((name) =>
   /^--rn-colors-.+-val$/.test(name),
 );
-const semanticNames = contract.tokens.filter((name) =>
+const semanticNames = remnote.tokens.filter((name) =>
   name.startsWith("--rn-clr-"),
 );
 const families = [
