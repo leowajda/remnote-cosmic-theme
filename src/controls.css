@@ -9,14 +9,9 @@
   color: var(--cosmic-text);
 }
 
-.light .rn-button--Outline {
-  border-color: var(--cosmic-gray-6);
-}
-
 .rn-button--primary,
 .rn-button.rn-button--primary,
-.rn-button.rn-button--Primary,
-.rn-primary {
+.rn-button.rn-button--Primary {
   --rn-clr-content-primary: var(--cosmic-on-accent);
   --rn-clr-content-secondary: var(--cosmic-on-accent);
 
@@ -27,21 +22,19 @@
 
 .rn-button--primary:hover:not(:disabled),
 .rn-button.rn-button--primary:hover:not(:disabled),
-.rn-button.rn-button--Primary:hover:not(:disabled),
-.rn-primary:hover:not(:disabled) {
+.rn-button.rn-button--Primary:hover:not(:disabled) {
   background-color: var(--cosmic-accent-hover);
   color: var(--cosmic-on-accent);
 }
 
 .rn-button--primary:active:not(:disabled),
 .rn-button.rn-button--primary:active:not(:disabled),
-.rn-button.rn-button--Primary:active:not(:disabled),
-.rn-primary:active:not(:disabled) {
+.rn-button.rn-button--Primary:active:not(:disabled) {
   background-color: var(--cosmic-accent-pressed);
 }
 
 .rn-switch {
-  background-color: var(--cosmic-component);
+  background-color: var(--cosmic-raised);
 }
 
 .rn-switch[data-state="checked"] {
@@ -58,7 +51,7 @@
 }
 
 .rn-switch[data-state][data-disabled] {
-  background: var(--cosmic-component);
+  background: var(--cosmic-raised);
   border-color: var(--cosmic-divider);
 }
 
@@ -102,21 +95,11 @@
 
 .rn-checkbox--unchecked {
   border-color: var(--cosmic-border);
-  background-color: var(--cosmic-component);
-}
-
-.rn-radio {
-  accent-color: var(--cosmic-accent);
-}
-
-.rn-help-button {
-  background-color: var(--cosmic-component);
-  color: var(--cosmic-text-2);
+  background-color: var(--cosmic-raised);
 }
 
 .rn-icon-button,
 .rn-labeled-button,
-.rn-omnibar-button,
 .rn-search-button,
 .rn-delete-button,
 .rn-back-button,

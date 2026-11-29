@@ -1,28 +1,19 @@
-.rn-pdf-viewer,
 .rn-html-viewer {
-  background-color: var(--cosmic-bg);
+  background-color: var(--cosmic-page);
   color: var(--cosmic-text);
 }
 
 .pdf-viewer__header {
-  background-color: var(--cosmic-primary);
+  background-color: var(--cosmic-sidebar);
   color: var(--cosmic-text);
-}
-
-.rn-doc-header__new-source-btn,
-.rn-doc-header__add-source-btn,
-.rn-doc-header__show-tags-btn {
-  background-color: var(--cosmic-component);
-  color: var(--cosmic-text-2);
 }
 
 .rn-html-highlight,
 .bg-gray-5[data-rem-tags="pdf-highlight"] {
-  background-color: var(--cosmic-primary);
+  background-color: var(--cosmic-sidebar);
   color: var(--cosmic-text);
 }
 
-.rn-pdf-viewer .pdf-viewer__header,
 .rn-html-viewer .pdf-viewer__header {
   border-color: var(--cosmic-divider);
 }
@@ -63,6 +54,6 @@
 }
 
 .pdf-page-key-points-inner.pdf-page-key-points-inner {
-  background: var(--cosmic-primary);
+  background: var(--cosmic-sidebar);
   color: var(--cosmic-text);
 }

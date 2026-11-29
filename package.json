@@ -6,12 +6,16 @@
     "node": ">=24 <27"
   },
   "scripts": {
-    "format": "prettier --write src *.json *.mjs",
-    "check": "prettier --check src *.json *.mjs && stylelint 'src/**/*.css' --max-warnings 0 && ast-grep scan --rule no-css-comments.yml src",
-    "build": "export LC_ALL=C; mkdir -p dist && cat src/tokens.css src/remnote.css src/components/*.css > dist/theme.css && rm -f dist/cosmic.zip && zip -qjX dist/cosmic.zip dist/theme.css manifest.json README.md assets/logo.png"
+    "format": "prettier --write .",
+    "tokens": "tz build",
+    "check": "tz build && prettier --check . && stylelint \"src/*.css\" \"dist/tokens.*.css\" --max-warnings 0",
+    "build": "export LC_ALL=C; tz build && cat dist/tokens.light.css dist/tokens.dark.css src/*.css > dist/theme.css && rm -f dist/cosmic.zip && zip -qjX dist/cosmic.zip dist/theme.css manifest.json README.md assets/logo.png",
+    "contract": "d=$(mktemp -d) && asar extract \"${REMNOTE_ASAR:?Set REMNOTE_ASAR to the path of app.asar}\" \"$d\" && c=\"$d/build/static/css\" && jq -n --arg remnote \"$(jq -r .version \"$d/package.json\")\" --rawfile tokens <(rg -oIN -e \"--rn-(clr|colors)-[A-Za-z0-9_-]+\" \"$c\" \"$d/build/js\" | sort -u) --rawfile properties <({ rg -oINP -e \"(?<![A-Za-z0-9_-])--[A-Za-z][A-Za-z0-9_-]*\" \"$c\"; rg -oINP -e \"(?:(?<=[\\\"\\x27\\x60])|(?<=var\\())--[a-z][a-z0-9-]+\" \"$d/build/js\"; } | sort -u) --rawfile classes <(rg -oINP -e \"(?<![A-Za-z0-9_-])rn-[a-z0-9]+([_-]+[A-Za-z0-9]+)*\" \"$c\" \"$d/build/js\" | sort -u) 'def lines: split(\"\\n\") | map(select(. != \"\")); {$remnote, tokens: ($tokens | lines), properties: ($properties | lines), classes: ($classes | lines)}' > contract/remnote.json && rm -rf \"$d\" && prettier --write contract/remnote.json"
   },
   "devDependencies": {
-    "@ast-grep/cli": "0.51.3",
+    "@electron/asar": "4.3.4",
+    "@terrazzo/cli": "2.11.0",
+    "@terrazzo/plugin-css": "2.11.0",
     "prettier": "3.9.10",
     "stylelint": "18.0.0",
     "stylelint-config-standard": "41.0.0"
