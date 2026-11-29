@@ -1,0 +1,19 @@
+.bg-gray-5[data-rem-tags="pdf-highlight"] {
+  color: var(--cosmic-text);
+}
+
+.six-dot,
+.toggle-collapse-button {
+  color: var(--cosmic-text-3);
+}
+
+.rn-code-node .EditorContainer,
+.node-top-level-in-portal,
+.bg-gray-5[data-rem-tags="pdf-highlight"],
+.pdf-page-key-points-inner.pdf-page-key-points-inner {
+  background-color: var(--cosmic-sidebar);
+}
+
+.TreeNode {
+  border-color: var(--cosmic-divider);
+}

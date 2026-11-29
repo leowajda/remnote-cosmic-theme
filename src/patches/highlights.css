@@ -1,0 +1,35 @@
+.highlight-color--red {
+  background-color: var(--cosmic-highlight-red);
+}
+
+.highlight-color--orange {
+  background-color: var(--cosmic-highlight-orange);
+}
+
+.highlight-color--yellow {
+  background-color: var(--cosmic-highlight-yellow);
+}
+
+.highlight-color--blue {
+  background-color: var(--cosmic-highlight-blue);
+}
+
+.highlight-color--purple {
+  background-color: var(--cosmic-highlight-purple);
+}
+
+.highlight-color--green {
+  background-color: var(--cosmic-highlight-green);
+}
+
+.cloze {
+  border-bottom-color: var(--cosmic-accent);
+}
+
+.cloze:not(.has-highlight-color) {
+  background-color: var(--cosmic-accent-soft);
+}
+
+.rich-text-editor__change-cloze-button {
+  background-color: transparent;
+}

@@ -28,23 +28,9 @@
   background-color: var(--cosmic-accent-mid);
 }
 
-.rn-settings .rn-settings__link > .group-hover\:bg-gray-10 {
-  background-color: transparent;
-}
-
 .rn-settings input::placeholder {
   color: var(--cosmic-text-3);
   opacity: 1;
-}
-
-.rn-settings .border-gray-10,
-.rn-settings .border-gray-15:not(.rn-button) {
-  border-color: var(--cosmic-divider);
-}
-
-.rn-settings button.rounded-full.border-gray-20 {
-  background-color: var(--cosmic-raised);
-  border-color: var(--cosmic-border);
 }
 
 .rn-nav-tab-button {
