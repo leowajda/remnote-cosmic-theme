@@ -72,7 +72,7 @@ const pairs = [
 ];
 
 export default defineConfig({
-  tokens: ["tokens/cosmic.json", "tokens/palette.json", "tokens/remnote.json"],
+  tokens: ["tokens/roles.json", "tokens/rn-colors.json", "tokens/rn-clr.json"],
   outDir: "dist",
   plugins: modes.map((mode) =>
     css({
