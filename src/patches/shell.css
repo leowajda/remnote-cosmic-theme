@@ -1,0 +1,30 @@
+[id="document-sidebar"] {
+  background-color: var(--cosmic-sidebar);
+}
+
+[id="document-sidebar__account-capsule"] {
+  background-color: var(--cosmic-raised);
+  border-radius: var(--cosmic-radius-s);
+}
+
+.rn-sidebar
+  [data-test="Document Sidebar Bottom Upgrade To Pro Link"]
+  .text-purple-50 {
+  color: var(--cosmic-text-2);
+}
+
+.mosaic-tile {
+  border-color: var(--cosmic-divider);
+}
+
+.border-t:has(> .grid > [data-test="Go home"]) {
+  --rn-clr-background-primary: var(--cosmic-sidebar);
+
+  border-color: var(--cosmic-divider);
+}
+
+.grid:has(> [data-test="Go home"]) > * > .rn-clr-background-secondary {
+  --rn-clr-content-primary: var(--cosmic-accent);
+
+  background-color: var(--cosmic-accent-soft);
+}

@@ -22,11 +22,13 @@ const rules = (css) =>
     selector: selector.trim(),
     body: body.replace(/\s+/g, " ").trim(),
   }));
-const components = readdirSync("src").map((file) => {
-  const css = read("src/" + file);
-  const inMedia = [...css.matchAll(media)].map(([, inner]) => inner);
-  return { file, scopes: [css.replace(media, ""), ...inMedia].map(rules) };
-});
+const components = readdirSync("src", { recursive: true })
+  .filter((file) => file.endsWith(".css"))
+  .map((file) => {
+    const css = read("src/" + file);
+    const inMedia = [...css.matchAll(media)].map(([, inner]) => inner);
+    return { file, scopes: [css.replace(media, ""), ...inMedia].map(rules) };
+  });
 
 const remnote = JSON.parse(read("test/remnote-tokens.json"));
 const [shared, light, dark] = blocks("tokens/roles.css");

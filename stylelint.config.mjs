@@ -1,4 +1,5 @@
 const derived = ["tokens/palette.css", "tokens/semantic.css"];
+const state = "aria-current|aria-selected|data-disabled|data-state|type";
 
 export default {
   extends: ["stylelint-config-standard"],
@@ -64,7 +65,7 @@ export default {
       },
     },
     {
-      files: ["src/*.css"],
+      files: ["src/**/*.css"],
       rules: {
         "declaration-property-value-allowed-list": [
           {
@@ -104,9 +105,34 @@ export default {
           ],
           { message: "A component sets paint only: color, radius, shadow" },
         ],
-        "selector-disallowed-list": [
-          ["/\\.(light|dark)(?![\\w-])/"],
+      },
+    },
+    {
+      files: ["src/core/*.css"],
+      rules: {
+        "selector-attribute-name-disallowed-list": [
+          [new RegExp("^(?!(" + state + ")$)")],
+          { message: "A core selector uses a state attribute only" },
+        ],
+        "selector-class-pattern": [
+          "^rn-",
+          { message: "A core selector uses rn- classes only" },
+        ],
+      },
+    },
+    {
+      files: ["src/patches/*.css"],
+      rules: {
+        "selector-class-pattern": [
+          "^(?!(light|dark)$)",
           { message: "A component has no rule for one mode: use a role" },
+        ],
+        "selector-disallowed-list": [
+          [new RegExp("^(?![\\s\\S]*(\\.(?!rn-)|\\[(?!(" + state + ")\\b)))")],
+          {
+            message: "This selector uses rn- classes only: move it to src/core",
+            splitList: true,
+          },
         ],
       },
     },

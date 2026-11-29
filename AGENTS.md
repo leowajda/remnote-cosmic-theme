@@ -4,13 +4,14 @@ COSMIC is a RemNote theme: one CSS file that sets RemNote's color tokens and pai
 
 Keep changes small. Use Conventional Commits. Keep the release ID `cosmic-dark`. Use low-cost agents for bounded tasks. Check visual changes against RemNote's own styles and markup.
 
-The CSS has three rules, and `npm run check` enforces them:
+The CSS has four rules, and `npm run check` enforces them:
 
 - A role is a stored color. Only `tokens/roles.css` stores colors.
 - Each other color is a role, or a mix of two roles, in `tokens/`.
 - A component in `src/` sets paint only (color, radius, shadow) and reads roles only.
+- A selector in `src/core/` uses RemNote's `rn-` classes only. Each other selector is in `src/patches/`.
 
-`npm run build` makes `dist/cosmic.zip`. The repository does not check RemNote: fix a RemNote change when a user reports it.
+`npm run build` joins `tokens/`, `src/core/` and `src/patches/` in this sequence, and makes `dist/cosmic.zip`. The repository does not check RemNote: fix a RemNote change when a user reports it.
 
 The diagram shows the repository. Each `%%` line gives the documentation of the tool that the next lines name.
 
@@ -38,17 +39,20 @@ treeView-beta
         zizmor.yml
     %% RemNote themes: https://plugins.remnote.com/custom-css
     src/ :::highlight ## component CSS: paint only, roles only
-        "*.css"
+        core/ ## selectors with the `rn-` classes that RemNote offers to themes
+            "*.css"
+        patches/ ## selectors with other hooks: a RemNote change can break them
+            "*.css"
     %% Node test runner: https://nodejs.org/api/test.html
-    test/ ## coverage, form and contrast of the tokens
+    test/ ## coverage and form of the tokens, contrast, repetition
         remnote-tokens.json ## color tokens of one RemNote version
         theme.test.mjs ## run by the Node test runner
     %% color-mix: https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/color_value/color-mix
     %% relative colors: https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Colors/Using_relative_colors
     tokens/ :::highlight ## a color is a role, or a mix of two roles
-        palette.css ## RemNote palette, each step is a mix of two roles
+        palette.css ## RemNote palette, not documented: each step is a mix of two roles
         roles.css ## the only stored colors, one block for each mode
-        semantic.css ## derived roles and RemNote semantic tokens
+        semantic.css ## derived roles and the documented RemNote color tokens
     AGENTS.md
     %% Marketplace: https://plugins.remnote.com/advanced/submitting_plugins
     README.md ## theme page in the Marketplace

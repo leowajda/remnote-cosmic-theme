@@ -1,41 +1,23 @@
-.highlight-color--red,
 .rn-editor__rem__body--red {
   background-color: var(--cosmic-highlight-red);
 }
 
-.highlight-color--orange,
 .rn-editor__rem__body--orange {
   background-color: var(--cosmic-highlight-orange);
 }
 
-.highlight-color--yellow,
 .rn-editor__rem__body--yellow {
   background-color: var(--cosmic-highlight-yellow);
 }
 
-.highlight-color--blue,
 .rn-editor__rem__body--blue {
   background-color: var(--cosmic-highlight-blue);
 }
 
-.highlight-color--purple,
 .rn-editor__rem__body--purple {
   background-color: var(--cosmic-highlight-purple);
 }
 
-.highlight-color--green,
 .rn-editor__rem__body--green {
   background-color: var(--cosmic-highlight-green);
-}
-
-.cloze {
-  border-bottom-color: var(--cosmic-accent);
-}
-
-.cloze:not(.has-highlight-color) {
-  background-color: var(--cosmic-accent-soft);
-}
-
-.rich-text-editor__change-cloze-button {
-  background-color: transparent;
 }

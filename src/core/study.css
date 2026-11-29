@@ -1,0 +1,82 @@
+.rn-queue-container {
+  background-color: var(--cosmic-sidebar);
+}
+
+.rn-close-button {
+  background-color: var(--cosmic-raised);
+  color: var(--cosmic-text);
+}
+
+.rn-queue__card-counter {
+  background-color: var(--cosmic-raised);
+  border-radius: var(--cosmic-radius-s);
+  color: var(--cosmic-text-2);
+}
+
+.rn-flashcard-delimiter {
+  color: var(--cosmic-text-3);
+}
+
+.rn-button.rn-queue__show-answer-btn {
+  background-color: var(--cosmic-accent);
+  color: var(--cosmic-on-accent);
+}
+
+.rn-button.rn-queue__show-answer-btn:hover:not(:disabled) {
+  background-color: var(--cosmic-accent-hover);
+}
+
+.rn-queue__answer-btn,
+.rn-queue__answer-btn--too-soon {
+  background-color: var(--cosmic-raised);
+  border-color: var(--cosmic-divider);
+}
+
+.rn-queue__answer-btn--forgotten {
+  --cosmic-rating: var(--cosmic-red);
+  --cosmic-rating-soft: var(--cosmic-red-soft);
+  --cosmic-rating-mid: var(--cosmic-red-mid);
+}
+
+.rn-queue__answer-btn--with-effort,
+.rn-queue__answer-btn--partial {
+  --cosmic-rating: var(--cosmic-orange);
+  --cosmic-rating-soft: var(--cosmic-orange-soft);
+  --cosmic-rating-mid: var(--cosmic-orange-mid);
+}
+
+.rn-queue__answer-btn--immediately {
+  --cosmic-rating: var(--cosmic-green);
+  --cosmic-rating-soft: var(--cosmic-green-soft);
+  --cosmic-rating-mid: var(--cosmic-green-mid);
+}
+
+:is(
+  .rn-queue__answer-btn--forgotten,
+  .rn-queue__answer-btn--with-effort,
+  .rn-queue__answer-btn--partial,
+  .rn-queue__answer-btn--immediately
+) {
+  background-color: var(--cosmic-rating-soft);
+  border-color: var(--cosmic-rating);
+  color: var(--cosmic-rating);
+}
+
+:is(
+    .rn-queue__answer-btn--forgotten,
+    .rn-queue__answer-btn--with-effort,
+    .rn-queue__answer-btn--partial,
+    .rn-queue__answer-btn--immediately
+  ):hover:not(:disabled) {
+  background-color: var(--cosmic-rating-mid);
+}
+
+@media (width <= 48em) {
+  .rn-queue-container {
+    background-color: var(--cosmic-page);
+  }
+
+  .rn-queue-container .rn-queue {
+    background-color: var(--cosmic-raised);
+  }
+}

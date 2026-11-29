@@ -1,8 +1,3 @@
-.rn-all-notes__row__date,
-.rn-all-notes .rn-all-notes-filter-tab {
-  color: var(--cosmic-text-2);
-}
-
 .rn-all-notes
   :is(
     [data-test="Horizontal Scroll Right Button"],
@@ -12,34 +7,12 @@
   border-color: var(--cosmic-border);
 }
 
-.rn-all-notes__row:hover,
-.rn-all-notes .rn-all-notes-filter-tab:hover,
 .rn-all-notes
   :is(
     [data-test="Horizontal Scroll Right Button"],
     [data-test="Horizontal Scroll Left Button"]
   ):hover {
   background-color: var(--cosmic-hover);
-}
-
-.rn-all-notes__row.rn-clr-background-light-accent {
-  background-color: var(--cosmic-accent-soft);
-  box-shadow: inset 3px 0 var(--cosmic-accent);
-}
-
-.rn-all-notes__row:has(:focus-visible) {
-  outline: var(--cosmic-focus);
-  outline-offset: -2px;
-}
-
-.rn-all-notes .rn-all-notes-filter-tab--selected {
-  background-color: var(--cosmic-accent-soft);
-  border-color: var(--cosmic-accent);
-  color: var(--cosmic-accent);
-}
-
-.rn-all-notes .rn-all-notes-filter-tab--selected:hover {
-  background-color: var(--cosmic-accent-mid);
 }
 
 .rn-all-notes

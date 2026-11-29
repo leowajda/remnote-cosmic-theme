@@ -1,0 +1,31 @@
+.rn-clr-shadow-menu,
+.rn-popup,
+.rn-popup__content,
+.rn-dialog,
+.rn-floating-toolbar,
+.rn-doc-menu,
+.rn-paste-popup,
+.rn-sort-popup,
+.rn-toast-container {
+  background-color: var(--cosmic-overlay);
+}
+
+.rn-popup__content,
+.rn-dialog,
+.rn-floating-toolbar {
+  border-radius: var(--cosmic-radius-m);
+  box-shadow: var(--cosmic-shadow-menu);
+}
+
+.rn-background-toolbar {
+  background-color: var(--cosmic-raised);
+}
+
+.rn-tooltip.rn-tooltip {
+  --rn-tooltip-background: var(--cosmic-overlay);
+  --rn-tooltip-border: var(--cosmic-divider);
+
+  background-color: var(--cosmic-overlay);
+  background-image: none;
+  border-color: var(--cosmic-divider);
+}

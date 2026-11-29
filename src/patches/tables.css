@@ -1,0 +1,7 @@
+:is(
+    .rn-cluster-table-container,
+    [data-test="Beautiful Queue Full Table Contents"]
+  )
+  :where(th, td):is(.border-gray-15, .border-gray-30) {
+  border-color: var(--cosmic-border);
+}
