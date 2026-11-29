@@ -7,19 +7,26 @@
   },
   "scripts": {
     "format": "prettier --write .",
-    "tokens": "tz build",
-    "check": "npm run tokens && prettier --check . && stylelint \"src/*.css\" \"dist/tokens.*.css\" --max-warnings 0",
-    "theme": "export LC_ALL=C && cat dist/tokens.light.css dist/tokens.dark.css src/*.css > dist/theme.css",
+    "check": "prettier --check . && stylelint \"tokens/*.css\" \"src/*.css\" --max-warnings 0 && node --test",
+    "theme": "mkdir -p dist && export LC_ALL=C && cat tokens/*.css src/*.css > dist/theme.css",
     "package": "rm -f dist/cosmic.zip && zip -qjX dist/cosmic.zip dist/theme.css manifest.json README.md assets/logo.png",
-    "build": "npm run tokens && npm run theme && npm run package",
+    "build": "npm run theme && npm run package",
     "contract": "node contract/extract.mjs"
   },
   "devDependencies": {
     "@electron/asar": "4.3.4",
-    "@terrazzo/cli": "2.11.0",
-    "@terrazzo/plugin-css": "2.11.0",
     "prettier": "3.9.10",
     "stylelint": "18.0.0",
     "stylelint-config-standard": "41.0.0"
+  },
+  "prettier": {
+    "overrides": [
+      {
+        "files": "tokens/*.css",
+        "options": {
+          "printWidth": 140
+        }
+      }
+    ]
   }
 }

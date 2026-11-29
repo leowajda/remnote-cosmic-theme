@@ -94,21 +94,21 @@
 .rn-queue__answer-btn--forgotten,
 .queue-beautiful-page-background--mobile-device
   [data-beautiful-grade="Forgot"] {
-  --cosmic-rating: var(--cosmic-danger);
-  --cosmic-rating-surface: var(--cosmic-danger-soft);
+  --cosmic-rating: var(--cosmic-red);
+  --cosmic-rating-surface: var(--cosmic-red-soft);
 }
 
 .rn-queue__answer-btn--with-effort,
 .rn-queue__answer-btn--partial,
 .queue-beautiful-page-background--mobile-device [data-beautiful-grade="Hard"] {
-  --cosmic-rating: var(--cosmic-warning);
-  --cosmic-rating-surface: var(--cosmic-warning-soft);
+  --cosmic-rating: var(--cosmic-orange);
+  --cosmic-rating-surface: var(--cosmic-orange-soft);
 }
 
 .rn-queue__answer-btn--immediately,
 .queue-beautiful-page-background--mobile-device [data-beautiful-grade="Solid"] {
-  --cosmic-rating: var(--cosmic-success);
-  --cosmic-rating-surface: var(--cosmic-success-soft);
+  --cosmic-rating: var(--cosmic-green);
+  --cosmic-rating-surface: var(--cosmic-green-soft);
 }
 
 :is(
@@ -148,22 +148,22 @@
 
 .ai-grade-right-answer.ai-grade-right-answer,
 .ai-grade-right-answer-container-background.ai-grade-right-answer-container-background {
-  background: var(--cosmic-success-soft);
-  color: var(--cosmic-success);
-  border-color: var(--cosmic-success);
+  background: var(--cosmic-green-soft);
+  color: var(--cosmic-green);
+  border-color: var(--cosmic-green);
 }
 
 .ai-grade-wrong-answer.ai-grade-wrong-answer,
 .ai-grade-wrong-answer-container-background.ai-grade-wrong-answer-container-background {
-  background: var(--cosmic-danger-soft);
-  color: var(--cosmic-danger);
-  border-color: var(--cosmic-danger);
+  background: var(--cosmic-red-soft);
+  color: var(--cosmic-red);
+  border-color: var(--cosmic-red);
 }
 
 .ai-grade-partial-answer.ai-grade-partial-answer {
-  background: var(--cosmic-warning-soft);
-  color: var(--cosmic-warning);
-  border-color: var(--cosmic-warning);
+  background: var(--cosmic-orange-soft);
+  color: var(--cosmic-orange);
+  border-color: var(--cosmic-orange);
 }
 
 @media (width <= 48em) {

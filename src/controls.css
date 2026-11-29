@@ -5,7 +5,7 @@
 }
 
 .rn-button:hover:not(:disabled) {
-  background-color: var(--cosmic-button-hover);
+  background-color: var(--cosmic-hover);
   color: var(--cosmic-text);
 }
 
