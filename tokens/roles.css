@@ -1,0 +1,143 @@
+:root {
+  --cosmic-highlight-red: rgb(253 161 160);
+  --cosmic-highlight-orange: rgb(255 163 125);
+  --cosmic-highlight-yellow: rgb(247 224 98);
+  --cosmic-highlight-blue: rgb(99 208 223);
+  --cosmic-highlight-purple: rgb(189 137 237);
+  --cosmic-highlight-green: rgb(146 207 156);
+  --cosmic-always-dark: rgb(27 27 27);
+  --cosmic-always-light: rgb(255 255 255);
+  --cosmic-white-hsl: 0, 0%, 100%;
+  --cosmic-radius-xs: 4px;
+  --cosmic-radius-s: 8px;
+  --cosmic-radius-m: 16px;
+  --cosmic-step-0: 6%;
+  --cosmic-step-5: 12%;
+  --cosmic-step-10: 20%;
+  --cosmic-step-20: 34%;
+  --cosmic-step-30: 52%;
+  --cosmic-step-40: 74%;
+  --cosmic-step-50: 90%;
+  --cosmic-step-60: 100%;
+  --cosmic-step-70: 82%;
+  --cosmic-step-80: 64%;
+  --cosmic-step-90: 50%;
+  --cosmic-step-100: 37%;
+  --cosmic-gray-0: 0%;
+  --cosmic-gray-5: 5.5%;
+  --cosmic-gray-10: 8.5%;
+  --cosmic-gray-11: 10.5%;
+  --cosmic-gray-12: 6.5%;
+  --cosmic-gray-13: 3%;
+  --cosmic-gray-15: 11.5%;
+  --cosmic-gray-20: 13.5%;
+  --cosmic-gray-25: 45%;
+  --cosmic-gray-26: 12%;
+  --cosmic-gray-30: 21%;
+  --cosmic-gray-40: 42%;
+  --cosmic-gray-50: 64%;
+  --cosmic-gray-60: 74%;
+  --cosmic-gray-70: 83%;
+  --cosmic-gray-80: 90%;
+  --cosmic-gray-90: 96%;
+  --cosmic-gray-100: 100%;
+}
+
+:root,
+.light.light.light,
+.queue-beautiful-chrome-color-mode--light.queue-beautiful-chrome-color-mode--light,
+.queue-beautiful-fullscreen-bottom-controls--light-slide .beautiful-queue-newbie-tip.beautiful-queue-newbie-tip {
+  --cosmic-page: rgb(243 243 243);
+  --cosmic-sidebar: rgb(232 232 232);
+  --cosmic-card: rgb(252 252 252);
+  --cosmic-raised: rgb(252 252 252);
+  --cosmic-overlay: rgb(252 252 252);
+  --cosmic-hover: rgb(222 222 222);
+  --cosmic-pressed: rgb(211 211 211);
+  --cosmic-divider: rgb(208 208 208);
+  --cosmic-border: rgb(138 138 138);
+  --cosmic-border-muted: rgb(138 138 138);
+  --cosmic-text: rgb(27 27 27);
+  --cosmic-text-hsl: 0, 0%, 11%;
+  --cosmic-text-strong: rgb(0 0 0);
+  --cosmic-text-2: rgb(61 61 61);
+  --cosmic-text-3: rgb(79 79 79);
+  --cosmic-text-muted: rgb(94 94 94);
+  --cosmic-button: rgb(252 252 252);
+  --cosmic-button-on: rgb(39 39 39);
+  --cosmic-inverse-bg: rgb(27 27 27);
+  --cosmic-inverse-bg-2: rgb(39 39 39);
+  --cosmic-inverse-text: rgb(231 231 231);
+  --cosmic-inverse-text-2: rgb(192 192 192);
+  --cosmic-inverse-text-3: rgb(190 190 190);
+  --cosmic-accent: rgb(0 100 111);
+  --cosmic-accent-hover: rgb(0 88 97);
+  --cosmic-accent-pressed: rgb(0 76 84);
+  --cosmic-on-accent: rgb(255 255 255);
+  --cosmic-amber: rgb(120 78 17);
+  --cosmic-brown: rgb(115 78 60);
+  --cosmic-citron: rgb(83 95 17);
+  --cosmic-green: rgb(20 102 56);
+  --cosmic-indigo: rgb(76 32 223);
+  --cosmic-lime: rgb(57 102 18);
+  --cosmic-mint: rgb(21 103 77);
+  --cosmic-orange: rgb(139 57 16);
+  --cosmic-pink: rgb(151 23 110);
+  --cosmic-purple: rgb(120 26 179);
+  --cosmic-red: rgb(157 23 34);
+  --cosmic-rose: rgb(158 23 75);
+  --cosmic-sunset: rgb(155 43 16);
+  --cosmic-teal: rgb(21 101 93);
+  --cosmic-yellow: rgb(100 88 17);
+  --cosmic-shadow: rgb(0 0 0 / 10%);
+  --cosmic-highlight-opacity: 0.35;
+}
+
+.dark.dark.dark,
+.queue-beautiful-chrome-color-mode--dark.queue-beautiful-chrome-color-mode--dark,
+.queue-beautiful-fullscreen-bottom-controls--dark-slide .beautiful-queue-newbie-tip.beautiful-queue-newbie-tip {
+  --cosmic-page: rgb(27 27 27);
+  --cosmic-sidebar: rgb(39 39 39);
+  --cosmic-card: rgb(39 39 39);
+  --cosmic-raised: rgb(46 46 46);
+  --cosmic-overlay: rgb(52 52 52);
+  --cosmic-hover: rgb(67 67 67);
+  --cosmic-pressed: rgb(88 88 88);
+  --cosmic-divider: rgb(68 68 68);
+  --cosmic-border: rgb(158 158 158);
+  --cosmic-border-muted: rgb(99 99 99);
+  --cosmic-text: rgb(231 231 231);
+  --cosmic-text-hsl: 0, 0%, 91%;
+  --cosmic-text-strong: rgb(255 255 255);
+  --cosmic-text-2: rgb(192 192 192);
+  --cosmic-text-3: rgb(190 190 190);
+  --cosmic-text-muted: rgb(171 171 171);
+  --cosmic-button: rgb(54 54 54);
+  --cosmic-button-on: rgb(231 231 231);
+  --cosmic-inverse-bg: rgb(255 255 255);
+  --cosmic-inverse-bg-2: rgb(228 228 228);
+  --cosmic-inverse-text: rgb(27 27 27);
+  --cosmic-inverse-text-2: rgb(39 39 39);
+  --cosmic-inverse-text-3: rgb(52 52 52);
+  --cosmic-accent: rgb(99 208 223);
+  --cosmic-accent-hover: rgb(99 186 198);
+  --cosmic-accent-pressed: rgb(75 153 164);
+  --cosmic-on-accent: rgb(3 3 3);
+  --cosmic-amber: rgb(243 174 88);
+  --cosmic-brown: rgb(218 181 163);
+  --cosmic-citron: rgb(182 202 79);
+  --cosmic-green: rgb(94 219 140);
+  --cosmic-indigo: rgb(179 184 242);
+  --cosmic-lime: rgb(138 214 80);
+  --cosmic-mint: rgb(88 217 170);
+  --cosmic-orange: rgb(255 163 125);
+  --cosmic-pink: rgb(243 159 207);
+  --cosmic-purple: rgb(207 172 242);
+  --cosmic-red: rgb(255 160 154);
+  --cosmic-rose: rgb(243 164 181);
+  --cosmic-sunset: rgb(243 168 150);
+  --cosmic-teal: rgb(88 213 199);
+  --cosmic-yellow: rgb(211 191 79);
+  --cosmic-shadow: rgb(0 0 0 / 34%);
+  --cosmic-highlight-opacity: 0.12;
+}

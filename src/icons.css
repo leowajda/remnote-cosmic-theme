@@ -1,5 +1,5 @@
 svg[data-icon="learning-state-active"] path {
-  fill: var(--cosmic-success);
+  fill: var(--cosmic-green);
 }
 
 svg[data-icon="learning-state-maintaining"] path {

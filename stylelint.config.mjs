@@ -5,13 +5,14 @@ const oneOf = (names) =>
   names.map((name) => name.replace(/[.*+?^$()|[\]{}\\]/g, "\\$&")).join("|");
 const hostProperties = oneOf(contract.properties.map((name) => name.slice(2)));
 const hostClasses = oneOf(contract.classes);
-const tokenSheets = ["dist/tokens.light.css", "dist/tokens.dark.css"];
+const derived = ["tokens/palette.css", "tokens/semantic.css"];
 
 export default {
   extends: ["stylelint-config-standard"],
-  referenceFiles: tokenSheets,
+  referenceFiles: ["tokens/roles.css", ...derived],
   rules: {
     "at-rule-disallowed-list": ["import"],
+    "color-named": "never",
     "color-no-hex": true,
     "comment-pattern": "^$",
     "custom-property-pattern": [
@@ -38,13 +39,21 @@ export default {
   },
   overrides: [
     {
-      files: tokenSheets,
+      files: ["tokens/roles.css"],
       rules: {
-        "comment-pattern": null,
-        "custom-property-empty-line-before": null,
-        "no-unknown-custom-properties": null,
-        "selector-max-specificity": null,
-        "value-type-custom-property-required-list": null,
+        "function-allowed-list": [
+          ["rgb"],
+          { message: "A role is a stored color: use rgb() only" },
+        ],
+      },
+    },
+    {
+      files: derived,
+      rules: {
+        "function-allowed-list": [
+          ["var", "color-mix"],
+          { message: "A derived color is a role or a mix of two roles" },
+        ],
       },
     },
   ],
