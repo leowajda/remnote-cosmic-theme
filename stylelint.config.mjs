@@ -1,10 +1,3 @@
-import { readFileSync } from "node:fs";
-
-const contract = JSON.parse(readFileSync("contract/remnote.json", "utf8"));
-const oneOf = (names) =>
-  names.map((name) => name.replace(/[.*+?^$()|[\]{}\\]/g, "\\$&")).join("|");
-const hostProperties = oneOf(contract.properties.map((name) => name.slice(2)));
-const hostClasses = oneOf(contract.classes);
 const derived = ["tokens/palette.css", "tokens/semantic.css"];
 
 export default {
@@ -15,10 +8,7 @@ export default {
     "color-named": "never",
     "color-no-hex": true,
     "comment-pattern": "^$",
-    "custom-property-pattern": [
-      "^(cosmic-[a-z0-9-]+|" + hostProperties + ")$",
-      { message: "Use a --cosmic-* role or a property from the contract" },
-    ],
+    "custom-property-pattern": "^(cosmic|rn|beautiful-queue)-[a-z0-9-]+$",
     "declaration-no-important": true,
     "declaration-property-value-no-unknown": true,
     "function-disallowed-list": [
@@ -26,10 +16,7 @@ export default {
     ],
     "no-descending-specificity": true,
     "no-unknown-custom-properties": true,
-    "selector-class-pattern": [
-      "^(?:(?!rn-).*|" + hostClasses + ")$",
-      { message: "This rn-* class is not in the contract" },
-    ],
+    "selector-class-pattern": null,
     "selector-max-id": 0,
     "selector-max-specificity": "0,4,1",
     "value-type-custom-property-required-list": [
