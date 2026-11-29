@@ -11,7 +11,10 @@
   :not(.queue-beautiful-page-background--mobile-device *)
 ),
 .rn-close-button,
-.queue__progress-bar {
+.queue__progress-bar,
+.queue-beautiful-page-background--mobile-device
+  .beautiful-queue-swipe-stage
+  > .rn-queue.queue-beautiful-box {
   background-color: var(--cosmic-raised);
 }
 
@@ -38,13 +41,13 @@
     [class*="bg-[#002d8b]"]
   ),
 .rn-study-deck-btn:not(:has([data-test="Document Queue Progress Display"])),
-.rn-queue__show-answer-btn {
+.rn-button.rn-queue__show-answer-btn {
   background-color: var(--cosmic-accent);
   color: var(--cosmic-on-accent);
 }
 
-.rn-queue__show-answer-btn {
-  border-radius: var(--cosmic-radius-s);
+.rn-button.rn-queue__show-answer-btn:hover:not(:disabled) {
+  background-color: var(--cosmic-accent-hover);
 }
 
 .rn-study-deck-btn:has([data-test="Document Queue Progress Display"]) {
@@ -103,7 +106,7 @@
     .rn-queue__answer-btn--with-effort,
     .rn-queue__answer-btn--partial,
     .rn-queue__answer-btn--immediately
-  ).rn-button:hover:not(:disabled) {
+  ):hover:not(:disabled) {
   background-color: var(--cosmic-rating-mid);
 }
 
@@ -155,12 +158,6 @@ body.queue-beautiful-system-area-background,
   .beautiful-queue-swipe-stage
   > .queue-beautiful-box:is(.rn-queue, .beautiful-queue-stack-card) {
   --beautiful-queue-box-bg: var(--cosmic-raised);
-}
-
-.queue-beautiful-page-background--mobile-device
-  .beautiful-queue-swipe-stage
-  > .rn-queue.queue-beautiful-box {
-  background-color: var(--cosmic-raised);
 }
 
 .queue-beautiful-page-background--mobile-device
