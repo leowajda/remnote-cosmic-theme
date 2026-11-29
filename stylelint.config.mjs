@@ -1,9 +1,10 @@
-const derived = ["tokens/palette.css", "tokens/semantic.css"];
+const colors = "src/colors/";
+const components = ["src/core/*.css", "src/patches/*.css"];
 const state = "aria-current|aria-selected|data-disabled|data-state|type";
 
 export default {
   extends: ["stylelint-config-standard"],
-  referenceFiles: ["tokens/roles.css", ...derived],
+  referenceFiles: [colors + "*.css"],
   rules: {
     "at-rule-allowed-list": ["media"],
     "color-named": "never",
@@ -25,47 +26,49 @@ export default {
   },
   overrides: [
     {
-      files: ["tokens/roles.css"],
+      files: [colors + "base.css"],
       rules: {
         "property-allowed-list": [
           ["/^--cosmic-/"],
-          { message: "This file stores roles only" },
+          { message: "This file holds COSMIC colors only" },
         ],
         "function-allowed-list": [
           ["rgb"],
-          { message: "A role is a stored color: use rgb() only" },
+          { message: "A base color is written as numbers: use rgb() only" },
         ],
       },
     },
     {
-      files: ["tokens/palette.css"],
+      files: [colors + "mixes.css"],
       rules: {
         "property-allowed-list": [
-          ["/^--rn-colors-/"],
-          { message: "This file sets RemNote palette tokens only" },
+          ["/^--cosmic-/"],
+          { message: "This file holds COSMIC colors only" },
         ],
-      },
-    },
-    {
-      files: ["tokens/semantic.css"],
-      rules: {
-        "property-allowed-list": [
-          ["/^--(cosmic|rn-clr)-/"],
-          { message: "This file sets derived roles and semantic tokens only" },
-        ],
-      },
-    },
-    {
-      files: derived,
-      rules: {
         "function-allowed-list": [
           ["var", "color-mix"],
-          { message: "A derived color is a role or a mix of two roles" },
+          {
+            message:
+              "A mix is made from COSMIC colors: use var() and color-mix()",
+          },
         ],
       },
     },
     {
-      files: ["src/**/*.css"],
+      files: [colors + "remnote.css"],
+      rules: {
+        "property-allowed-list": [
+          ["/^--rn-(colors|clr)-/"],
+          { message: "This file sets the color variables of RemNote only" },
+        ],
+        "function-allowed-list": [
+          ["var", "color-mix"],
+          { message: "A RemNote variable is a COSMIC color, or a mix of two" },
+        ],
+      },
+    },
+    {
+      files: components,
       rules: {
         "declaration-property-value-allowed-list": [
           {
@@ -74,15 +77,21 @@ export default {
             "border-radius": ["/^var\\(--cosmic-radius-[a-z]+\\)$/"],
             outline: ["var(--cosmic-focus)"],
           },
-          { message: "Use a role here. An image is none, an opacity is 1" },
+          {
+            message:
+              "Use a COSMIC value here. An image is none, an opacity is 1",
+          },
         ],
         "declaration-property-value-disallowed-list": [
           { "/^[a-z]/": ["/var\\(--(?!cosmic-)/"] },
-          { message: "A component reads COSMIC roles only" },
+          { message: "A component reads COSMIC colors only" },
         ],
         "function-allowed-list": [
           ["var"],
-          { message: "A component uses a role: write var(--cosmic-name)" },
+          {
+            message:
+              "A component uses a COSMIC color: write var(--cosmic-name)",
+          },
         ],
         "property-allowed-list": [
           [
@@ -125,7 +134,9 @@ export default {
       rules: {
         "selector-class-pattern": [
           "^(?!(light|dark)$)",
-          { message: "A component has no rule for one mode: use a role" },
+          {
+            message: "A component has no rule for one mode: use a COSMIC color",
+          },
         ],
         "selector-disallowed-list": [
           [new RegExp("^(?![\\s\\S]*(\\.(?!rn-)|\\[(?!(" + state + ")\\b)))")],

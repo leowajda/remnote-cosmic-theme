@@ -7,8 +7,8 @@
   },
   "scripts": {
     "format": "prettier --write .",
-    "check": "prettier --check . && stylelint \"tokens/*.css\" \"src/**/*.css\" --max-warnings 0 && node --test",
-    "build": "export LC_ALL=C && rm -rf dist && mkdir dist && cat tokens/*.css src/core/*.css src/patches/*.css > dist/theme.css && zip -qjX dist/cosmic.zip dist/theme.css manifest.json README.md assets/logo.png"
+    "check": "prettier --check . && stylelint \"src/**/*.css\" --max-warnings 0 && node --test",
+    "build": "export LC_ALL=C && rm -rf dist && mkdir dist && cat src/colors/*.css src/core/*.css src/patches/*.css > dist/theme.css && zip -qjX dist/cosmic.zip dist/theme.css manifest.json README.md assets/logo.png"
   },
   "devDependencies": {
     "prettier": "3.9.10",
@@ -18,7 +18,7 @@
   "prettier": {
     "overrides": [
       {
-        "files": "tokens/*.css",
+        "files": "src/colors/*.css",
         "options": {
           "printWidth": 140
         }
