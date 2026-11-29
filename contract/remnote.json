@@ -1,5 +1,5 @@
 {
-  "remnote": "1.30.5",
+  "remnote": "1.30.8",
   "tokens": [
     "--rn-clr-background--focused",
     "--rn-clr-background--hovered",
@@ -706,6 +706,7 @@
     "--interactive-learn-occlusion-question-width",
     "--interactive-learn-review-inset",
     "--interactive-learn-scroll-height",
+    "--interactive-learn-svg-label-blur",
     "--interactive-learn-tutor-dock-extra",
     "--interactive-learn-tutor-inset",
     "--is-disabled",
@@ -1829,7 +1830,6 @@
     "rn-fast-rem-editor-container",
     "rn-field-value-renderer",
     "rn-fill-in-blank",
-    "rn-fill-in-blank--bare-question",
     "rn-fill-in-blank--revealed",
     "rn-fill-in-blank--unhighlighted",
     "rn-fill-in-blank--unrevealed",
