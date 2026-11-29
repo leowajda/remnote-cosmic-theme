@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { readFileSync, readdirSync } from "node:fs";
 import { test } from "node:test";
 
 const read = (path) => readFileSync(path, "utf8");
@@ -16,6 +16,18 @@ const blocks = (path) =>
     }),
   );
 
+const media = /@media[^{]+\{((?:[^{}]*\{[^}]*\})*)\s*\}/g;
+const rules = (css) =>
+  [...css.matchAll(/([^{}]+)\{([^}]*)\}/g)].map(([, selector, body]) => ({
+    selector: selector.trim(),
+    body: body.replace(/\s+/g, " ").trim(),
+  }));
+const components = readdirSync("src").map((file) => {
+  const css = read("src/" + file);
+  const inMedia = [...css.matchAll(media)].map(([, inner]) => inner);
+  return { file, scopes: [css.replace(media, ""), ...inMedia].map(rules) };
+});
+
 const remnote = JSON.parse(read("test/remnote-tokens.json"));
 const [shared, light, dark] = blocks("tokens/roles.css");
 const [palette] = blocks("tokens/palette.css");
@@ -29,6 +41,8 @@ const lookup = (name, mode) => {
   assert.ok(value, name + " has no value in " + mode + " mode");
   return value;
 };
+const stored = (name) =>
+  derived[name] ?? light.values[name] ?? shared.values[name];
 const channels = (value, mode) => {
   const stored = value.match(/^rgb\((\d+) (\d+) (\d+)\)$/);
   if (stored) return stored.slice(1).map(Number);
@@ -160,9 +174,13 @@ test("text and borders are readable in the two modes", () => {
     ["accent", "accent-mid"],
     ["on-accent", "accent"],
     ["on-accent", "accent-hover"],
+    ["on-accent", "accent-pressed"],
     ["green", "green-soft"],
+    ["green", "green-mid"],
     ["orange", "orange-soft"],
+    ["orange", "orange-mid"],
     ["red", "red-soft"],
+    ["red", "red-mid"],
     ["button-on", "button"],
     ["inverse-text", "inverse-bg"],
     ["inverse-text-2", "inverse-bg-2"],
@@ -189,4 +207,40 @@ test("text and borders are readable in the two modes", () => {
       .filter((pair) => pair.contrast < pair.minimum),
   );
   assert.deepEqual(failures, []);
+});
+
+test("each component rule with a text color and a surface is readable", () => {
+  const role = (body, property) =>
+    body.match(
+      new RegExp("(?:^|; )" + property + ": var\\((--cosmic-[\\w-]+)\\);"),
+    )?.[1];
+  const failures = components.flatMap(({ file, scopes }) =>
+    scopes.flat().flatMap(({ selector, body }) => {
+      const pair = [role(body, "color"), role(body, "background-color")];
+      if (!pair.every((name) => name && stored(name))) return [];
+      return Object.keys(modes)
+        .map((mode) => ({
+          file,
+          selector,
+          mode,
+          contrast: Number(contrast(...pair, mode).toFixed(2)),
+        }))
+        .filter((result) => result.contrast < 4.5);
+    }),
+  );
+  assert.deepEqual(failures, []);
+});
+
+test("no two rules in a component file hold the same declarations", () => {
+  const repeated = components.flatMap(({ file, scopes }) =>
+    scopes.flatMap((scope) =>
+      scope
+        .filter(
+          (rule, index) =>
+            scope.findIndex((other) => other.body === rule.body) !== index,
+        )
+        .map((rule) => file + ": " + rule.selector),
+    ),
+  );
+  assert.deepEqual(repeated, []);
 });

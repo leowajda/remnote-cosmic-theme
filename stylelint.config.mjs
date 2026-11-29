@@ -4,7 +4,7 @@ export default {
   extends: ["stylelint-config-standard"],
   referenceFiles: ["tokens/roles.css", ...derived],
   rules: {
-    "at-rule-disallowed-list": ["import"],
+    "at-rule-allowed-list": ["media"],
     "color-named": "never",
     "color-no-hex": true,
     "comment-pattern": "^$",
@@ -26,9 +26,31 @@ export default {
     {
       files: ["tokens/roles.css"],
       rules: {
+        "property-allowed-list": [
+          ["/^--cosmic-/"],
+          { message: "This file stores roles only" },
+        ],
         "function-allowed-list": [
           ["rgb"],
           { message: "A role is a stored color: use rgb() only" },
+        ],
+      },
+    },
+    {
+      files: ["tokens/palette.css"],
+      rules: {
+        "property-allowed-list": [
+          ["/^--rn-colors-/"],
+          { message: "This file sets RemNote palette tokens only" },
+        ],
+      },
+    },
+    {
+      files: ["tokens/semantic.css"],
+      rules: {
+        "property-allowed-list": [
+          ["/^--(cosmic|rn-clr)-/"],
+          { message: "This file sets derived roles and semantic tokens only" },
         ],
       },
     },
@@ -45,8 +67,13 @@ export default {
       files: ["src/*.css"],
       rules: {
         "declaration-property-value-allowed-list": [
-          { "background-image": ["none"] },
-          { message: "A component can remove an image, not add one" },
+          {
+            "background-image": ["none"],
+            opacity: ["1"],
+            "border-radius": ["/^var\\(--cosmic-radius-[a-z]+\\)$/"],
+            outline: ["var(--cosmic-focus)"],
+          },
+          { message: "Use a role here. An image is none, an opacity is 1" },
         ],
         "declaration-property-value-disallowed-list": [
           { "/^[a-z]/": ["/var\\(--(?!cosmic-)/"] },
