@@ -12,7 +12,7 @@ config:
 ---
 treeView-beta
     %% GitHub Actions: https://docs.github.com/en/actions
-    .github/ ## automation with GitHub Actions
+    .github/ ## the GitHub page and automation with GitHub Actions
         workflows/
             %% Stylelint: https://stylelint.io/user-guide/rules
             %% Prettier: https://prettier.io/llms.txt
@@ -26,6 +26,14 @@ treeView-beta
         %% Dependabot: https://docs.github.com/en/code-security/dependabot/working-with-dependabot/dependabot-options-reference
         dependabot.yml ## daily updates from Dependabot
         zizmor.yml
+        README.md ## the page on GitHub
+    art/ ## sources of the banner and the logo: renders go to art/png/, which Git ignores
+        horizon-dark.svg ## the banner, with horizon-white.svg for light mode
+        horizon-white.svg
+        logo.svg ## the source of assets/logo.png
+        "*.svg" ## the banner studies
+    assets/
+        logo.png ## the Marketplace logo, made from art/logo.svg
     %% RemNote themes: https://plugins.remnote.com/custom-css
     src/ :::highlight ## the theme: the build joins colors, core, patches in this sequence
         %% color-mix: https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/color_value/color-mix
