@@ -1,10 +1,5 @@
 # COSMIC
 
-COSMIC gives RemNote the calm of a night sky: neutral surfaces, one cyan light, and nothing else that asks for attention.
+A calm RemNote theme in charcoal and paper grays, with one ice-cyan accent. It has a light mode and a dark mode, and each release passes a contrast check.
 
-Your notes are the content. The interface steps back.
-
-- **Neutral surfaces.** Every gray is a true gray, with no warm or cool tint. Dark mode is charcoal, not black. Light mode is soft paper, not white.
-- **One accent.** A single cyan hue marks links, selection, and focus. Dark mode uses it as light, light mode uses it as ink, so the two modes are one theme.
-- **Color with a meaning.** Highlights and flashcard grades keep their own colors, because there the color is the information.
-- **Complete and readable.** COSMIC sets every color that RemNote opens to themes, in the two modes. Each release must pass a contrast check before it ships.
+Source, issues and releases: [github.com/leowajda/remnote-cosmic-theme](https://github.com/leowajda/remnote-cosmic-theme)
