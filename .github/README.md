@@ -11,7 +11,7 @@
 <br>
 <br>
 
-[RemNote] theme in charcoal and paper grays, with one ice-cyan accent. Light and dark modes; each release passes a contrast check.
+[RemNote] theme of true grays and one cyan accent, in light and dark mode.
 
 | Light                                                                   | Dark                                                                  |
 | ----------------------------------------------------------------------- | --------------------------------------------------------------------- |
