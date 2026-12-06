@@ -11,7 +11,7 @@
 <br>
 <br>
 
-[RemNote] theme of true grays and one cyan accent, in light and dark mode.
+What you learn returns like starlight: quietly, from far away, and right on time.
 
 | Light                                                                   | Dark                                                                  |
 | ----------------------------------------------------------------------- | --------------------------------------------------------------------- |
@@ -30,5 +30,3 @@ In RemNote, open **Settings › Themes**, find **COSMIC** and install it.
 | Build `dist/cosmic.zip`                  | `npm run build` |
 
 [`AGENTS.md`](../AGENTS.md) shows the layout and the rules.
-
-[RemNote]: https://www.remnote.com

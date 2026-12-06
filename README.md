@@ -1,6 +1,6 @@
 # COSMIC
 
-A RemNote theme of true grays and one cyan accent, in light and dark mode.
+What you learn returns like starlight: quietly, from far away, and right on time.
 
 | Light                                                                                                                                       | Dark                                                                                                                                      |
 | ------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------- |
