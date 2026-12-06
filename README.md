@@ -1,6 +1,6 @@
 # COSMIC
 
-A calm RemNote theme in charcoal and paper grays, with one ice-cyan accent. It has a light mode and a dark mode, and each release passes a contrast check.
+A RemNote theme of true grays and one cyan accent, in light and dark mode.
 
 | Light                                                                                                                                       | Dark                                                                                                                                      |
 | ------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------- |

@@ -11,7 +11,7 @@
   },
   "theme": ["light", "dark"],
   "enableOnMobile": true,
-  "description": "A calm RemNote theme in charcoal and paper grays, with one ice-cyan accent. Light and dark modes, each checked for contrast.",
+  "description": "A RemNote theme of true grays and one cyan accent, in light and dark mode.",
   "requestNative": false,
   "requiredScopes": [],
   "projectUrl": "https://github.com/leowajda/remnote-cosmic-theme",
