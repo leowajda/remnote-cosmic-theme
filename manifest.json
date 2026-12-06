@@ -7,13 +7,14 @@
   "version": {
     "major": 0,
     "minor": 6,
-    "patch": 1
+    "patch": 2
   },
   "theme": ["light", "dark"],
   "enableOnMobile": true,
-  "description": "A quiet workspace in charcoal, neutral gray and ice cyan. One clear accent, readable controls, and considered light and dark modes.",
+  "description": "A calm RemNote theme in charcoal and paper grays, with one ice-cyan accent. Light and dark modes, each checked for contrast.",
   "requestNative": false,
   "requiredScopes": [],
   "projectUrl": "https://github.com/leowajda/remnote-cosmic-theme",
-  "supportUrl": "https://github.com/leowajda/remnote-cosmic-theme/issues"
+  "supportUrl": "https://github.com/leowajda/remnote-cosmic-theme/issues",
+  "changelogUrl": "https://github.com/leowajda/remnote-cosmic-theme/releases"
 }
