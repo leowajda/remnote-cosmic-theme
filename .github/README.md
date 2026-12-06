@@ -13,6 +13,11 @@
 
 [RemNote] theme in charcoal and paper grays, with one ice-cyan accent. Light and dark modes; each release passes a contrast check.
 
+| Light                                                                   | Dark                                                                  |
+| ----------------------------------------------------------------------- | --------------------------------------------------------------------- |
+| ![A document in light mode](../assets/screenshots/light-document.png)   | ![A document in dark mode](../assets/screenshots/dark-document.png)   |
+| ![The settings in light mode](../assets/screenshots/light-settings.png) | ![The settings in dark mode](../assets/screenshots/dark-settings.png) |
+
 ## Install
 
 In RemNote, open **Settings › Themes**, find **COSMIC** and install it.

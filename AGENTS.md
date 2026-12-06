@@ -34,6 +34,7 @@ treeView-beta
         "*.svg" ## the banner studies
     assets/
         logo.png ## the Marketplace logo, made from art/logo.svg
+        screenshots/ ## light and dark views for the two READMEs
     %% RemNote themes: https://plugins.remnote.com/custom-css
     src/ :::highlight ## the theme: the build joins colors, core, patches in this sequence
         %% color-mix: https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/color_value/color-mix
