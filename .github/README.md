@@ -11,7 +11,7 @@
 <br>
 <br>
 
-What you learn returns like starlight: quietly, from far away, and right on time.
+Space holds us like a single point in the universe. Through thought, we hold the universe in turn.
 
 | Light                                                                   | Dark                                                                  |
 | ----------------------------------------------------------------------- | --------------------------------------------------------------------- |
