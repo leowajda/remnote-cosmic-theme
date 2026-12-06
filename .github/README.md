@@ -4,19 +4,17 @@
 
 # COSMIC
 
-<picture>
-  <source media="(prefers-color-scheme: light)" srcset="../art/horizon-white.svg">
-  <img alt="宇宙 COSMIC" src="../art/horizon-dark.svg">
-</picture>
-<br>
-<br>
+![宇宙 COSMIC](../art/horizon.svg)
 
 Space holds us like a single point in the universe. Through thought, we hold the universe in turn.
 
-| Light                                                                   | Dark                                                                  |
-| ----------------------------------------------------------------------- | --------------------------------------------------------------------- |
-| ![A document in light mode](../assets/screenshots/light-document.png)   | ![A document in dark mode](../assets/screenshots/dark-document.png)   |
-| ![The settings in light mode](../assets/screenshots/light-settings.png) | ![The settings in dark mode](../assets/screenshots/dark-settings.png) |
+![A document in dark mode](../assets/screenshots/dark-document.png)
+
+![A document in light mode](../assets/screenshots/light-document.png)
+
+![The settings in dark mode](../assets/screenshots/dark-settings.png)
+
+![The settings in light mode](../assets/screenshots/light-settings.png)
 
 ## Install
 

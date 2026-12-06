@@ -28,8 +28,7 @@ treeView-beta
         zizmor.yml
         README.md ## the page on GitHub
     art/ ## sources of the banner and the logo: renders go to art/png/, which Git ignores
-        horizon-dark.svg ## the banner, with horizon-white.svg for light mode
-        horizon-white.svg
+        horizon.svg ## the banner, dark in both color schemes
         logo.svg ## the source of assets/logo.png
         "*.svg" ## the banner studies
     assets/
