@@ -11,7 +11,7 @@
     "build": "export LC_ALL=C && rm -rf dist && mkdir dist && cat src/colors/*.css src/core/*.css src/patches/*.css > dist/theme.css && zip -qjX dist/cosmic.zip dist/theme.css manifest.json README.md assets/logo.png"
   },
   "devDependencies": {
-    "prettier": "3.10.1",
+    "prettier": "3.10.2",
     "stylelint": "18.2.0",
     "stylelint-config-standard": "41.1.0"
   },
