@@ -1,6 +1,6 @@
 # COSMIC
 
-![宇宙 COSMIC](https://raw.githubusercontent.com/leowajda/remnote-cosmic-theme/master/art/horizon.svg)
+![宇宙 COSMIC](https://raw.githubusercontent.com/leowajda/remnote-cosmic-theme/master/art/black-hole.svg)
 
 Space holds us like a single point in the universe. Through thought, we hold the universe in turn.
 
