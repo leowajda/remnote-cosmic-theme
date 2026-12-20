@@ -2,8 +2,6 @@
 [![release](https://img.shields.io/github/v/release/leowajda/remnote-cosmic-theme)](https://github.com/leowajda/remnote-cosmic-theme/releases)
 [![license](https://img.shields.io/github/license/leowajda/remnote-cosmic-theme)](../LICENSE.md)
 
-# COSMIC
-
 ![宇宙 COSMIC](../art/horizon.svg)
 
 Space holds us like a single point in the universe. Through thought, we hold the universe in turn.
