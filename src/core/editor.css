@@ -47,15 +47,12 @@
   border-radius: var(--cosmic-radius-xs);
 }
 
+.rn-code-node,
 .rn-code-node__toolbox,
 .rn-code-node__copy-button,
-.rn-code-node__change-language-dropdown {
-  background-color: var(--cosmic-raised);
-}
-
-.rn-code-node,
+.rn-code-node__change-language-dropdown,
 .rn-html-highlight {
-  background-color: var(--cosmic-sidebar);
+  background-color: var(--cosmic-card);
 }
 
 .rn-code-node {

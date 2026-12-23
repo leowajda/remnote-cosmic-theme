@@ -11,7 +11,7 @@
 .node-top-level-in-portal,
 .bg-gray-5[data-rem-tags="pdf-highlight"],
 .pdf-page-key-points-inner.pdf-page-key-points-inner {
-  background-color: var(--cosmic-sidebar);
+  background-color: var(--cosmic-card);
 }
 
 .TreeNode {

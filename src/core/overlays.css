@@ -10,6 +10,18 @@
   background-color: var(--cosmic-overlay);
 }
 
+.rn-floating-toolbar,
+.rn-omnibar__top-bar,
+.rn-omnibar__content,
+.rn-clr-shadow-menu.rn-clr-background-primary {
+  --rn-clr-background-secondary: var(--cosmic-overlay-hover);
+  --rn-colors-gray-5-val: from var(--cosmic-overlay-hover) r g b;
+}
+
+.rn-omnibar__input input::placeholder {
+  color: var(--cosmic-text-3);
+}
+
 .rn-popup__content,
 .rn-dialog,
 .rn-floating-toolbar {

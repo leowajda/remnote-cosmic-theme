@@ -2,9 +2,21 @@
   background-color: var(--cosmic-sidebar);
 }
 
-[id="document-sidebar__account-capsule"] {
-  background-color: var(--cosmic-raised);
-  border-radius: var(--cosmic-radius-s);
+.rn-document-sidebar
+  :is(
+    .rn-document-sidebar__top-link,
+    [data-test^="Document Sidebar Item"]
+  ):hover {
+  --rn-clr-content-secondary: var(--cosmic-text);
+  --rn-colors-gray-60-val: from var(--cosmic-text) r g b;
+  --rn-colors-gray-80-val: from var(--cosmic-text) r g b;
+}
+
+.rn-document-sidebar
+  :is(.bg-gray-5.rn-clr-content-primary, .bg-gray-10.text-gray-100) {
+  --rn-colors-gray-5-val: from var(--cosmic-sidebar-selected) r g b;
+  --rn-colors-gray-10-val: from var(--cosmic-sidebar-selected) r g b;
+  --rn-colors-gray-20-val: from var(--cosmic-sidebar-selected) r g b;
 }
 
 .rn-sidebar

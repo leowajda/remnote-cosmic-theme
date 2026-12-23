@@ -92,7 +92,7 @@ body.queue-beautiful-system-area-background,
 
 .queue-beautiful-page-background--mobile-device .beautiful-queue-swipe-stage {
   --beautiful-queue-mobile-surface-border: var(--cosmic-divider);
-  --beautiful-queue-mobile-back-stack-card-bg: var(--cosmic-sidebar);
+  --beautiful-queue-mobile-back-stack-card-bg: var(--cosmic-card);
 }
 
 .queue-beautiful-page-background--mobile-device
