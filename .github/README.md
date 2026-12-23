@@ -2,17 +2,17 @@
 [![release](https://img.shields.io/github/v/release/leowajda/remnote-cosmic-theme)](https://github.com/leowajda/remnote-cosmic-theme/releases)
 [![license](https://img.shields.io/github/license/leowajda/remnote-cosmic-theme)](../LICENSE.md)
 
-![宇宙 COSMIC](../art/black-hole.svg)
+![宇宙 COSMIC](assets/black-hole.svg)
 
 Space holds us like a single point in the universe. Through thought, we hold the universe in turn.
 
-![A document in dark mode](../assets/screenshots/dark-document.png)
+![A document in dark mode](assets/screenshots/dark-document.png)
 
-![A document in light mode](../assets/screenshots/light-document.png)
+![A document in light mode](assets/screenshots/light-document.png)
 
-![The settings in dark mode](../assets/screenshots/dark-settings.png)
+![The settings in dark mode](assets/screenshots/dark-settings.png)
 
-![The settings in light mode](../assets/screenshots/light-settings.png)
+![The settings in light mode](assets/screenshots/light-settings.png)
 
 ## Install
 
