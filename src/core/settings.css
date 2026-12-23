@@ -1,31 +1,29 @@
 .rn-settings__sidebar,
-.rn-plugin-sidebar,
+.rn-plugin-sidebar {
+  background-color: var(--cosmic-sidebar);
+}
+
 .rn-plugin-list,
 .rn-plugin,
 .rn-card {
-  background-color: var(--cosmic-sidebar);
+  background-color: var(--cosmic-card);
 }
 
 .rn-settings__link {
   border-radius: var(--cosmic-radius-s);
-  color: var(--cosmic-text);
+  color: var(--cosmic-text-2);
 }
 
 .rn-settings__link:hover {
-  background-color: var(--cosmic-hover);
+  background-color: var(--cosmic-sidebar-hover);
+  color: var(--cosmic-text);
 }
 
 .rn-settings__link.rn-clr-content-accent,
 .rn-settings__link.rn-clr-content-primary,
 .rn-settings__link[aria-current="page"] {
-  background-color: var(--cosmic-accent-soft);
-  color: var(--cosmic-accent);
-}
-
-.rn-settings__link.rn-clr-content-accent:hover,
-.rn-settings__link.rn-clr-content-primary:hover,
-.rn-settings__link[aria-current="page"]:hover {
-  background-color: var(--cosmic-accent-mid);
+  background-color: var(--cosmic-sidebar-selected);
+  color: var(--cosmic-text);
 }
 
 .rn-settings input::placeholder {

@@ -6,29 +6,16 @@
   background-color: var(--cosmic-sidebar);
 }
 
-.rn-document-sidebar__top-link.rn-clr-background-light-accent,
-.rn-document-sidebar__top-link.rn-clr-content-primary {
-  --rn-clr-content-primary: var(--cosmic-accent);
-  --rn-clr-content-secondary: var(--cosmic-accent);
-
-  background-color: var(--cosmic-accent-soft);
-  border-radius: var(--cosmic-radius-s);
-  color: var(--cosmic-accent);
-}
-
-.rn-document-sidebar__top-link.rn-clr-background-light-accent:hover,
-.rn-document-sidebar__top-link.rn-clr-content-primary:hover {
-  background-color: var(--cosmic-accent-mid);
+.rn-document-sidebar {
+  --rn-colors-gray-5-val: from var(--cosmic-sidebar-hover) r g b;
+  --rn-colors-gray-10-val: from var(--cosmic-sidebar-hover) r g b;
+  --rn-colors-gray-40-val: from var(--cosmic-text-3) r g b;
+  --rn-colors-gray-60-val: from var(--cosmic-text-2) r g b;
+  --rn-colors-gray-80-val: from var(--cosmic-text-2) r g b;
 }
 
 .rn-sidebar-counter {
-  background-color: var(--cosmic-raised);
-  color: var(--cosmic-text-2);
-}
-
-.rn-account-capsule {
-  background-color: var(--cosmic-raised);
-  border-radius: var(--cosmic-radius-s);
+  background-color: var(--cosmic-card);
 }
 
 .rn-date-header-item,

@@ -1,11 +1,12 @@
 .rn-button {
-  background-color: var(--cosmic-button);
+  background-color: var(--cosmic-card);
   border-radius: var(--cosmic-radius-s);
-  color: var(--cosmic-button-on);
+  color: var(--cosmic-text);
 }
 
-.rn-button:hover:not(:disabled) {
-  background-color: var(--cosmic-hover);
+.rn-button:hover:not(:disabled),
+.rn-switch {
+  background-color: var(--cosmic-raised);
 }
 
 .rn-button--primary {
@@ -22,10 +23,6 @@
 
 .rn-button--primary:active:not(:disabled) {
   background-color: var(--cosmic-accent-pressed);
-}
-
-.rn-switch {
-  background-color: var(--cosmic-raised);
 }
 
 .rn-switch[data-state="checked"] {
@@ -51,7 +48,7 @@
 }
 
 .rn-switch .rn-switch-handle[data-state][data-disabled] {
-  background-color: var(--cosmic-text-muted);
+  background-color: var(--cosmic-text-3);
 }
 
 .rn-checkbox--unchecked {

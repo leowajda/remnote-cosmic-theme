@@ -3,9 +3,12 @@
   color: var(--cosmic-text-2);
 }
 
-.rn-all-notes__row:hover,
-.rn-all-notes .rn-all-notes-filter-tab:hover {
+.rn-all-notes__row:hover {
   background-color: var(--cosmic-hover);
+}
+
+.rn-all-notes .rn-all-notes-filter-tab:hover {
+  background-color: var(--cosmic-raised);
 }
 
 .rn-all-notes__row.rn-clr-background-light-accent {
@@ -19,6 +22,8 @@
 }
 
 .rn-all-notes .rn-all-notes-filter-tab--selected {
+  --rn-clr-content-tertiary: var(--cosmic-accent);
+
   background-color: var(--cosmic-accent-soft);
   border-color: var(--cosmic-accent);
   color: var(--cosmic-accent);

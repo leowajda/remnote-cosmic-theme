@@ -7,19 +7,33 @@ const ACCENT_HUES = ["blue", "cyan", "primary"];
 const TEXT_ON_SURFACE = [
   ["text", "page"],
   ["text", "sidebar"],
+  ["text", "sidebar-hover"],
+  ["text", "sidebar-selected"],
   ["text", "card"],
   ["text", "raised"],
   ["text", "overlay"],
+  ["text", "overlay-hover"],
   ["text", "hover"],
+  ["text", "pressed"],
+  ["text", "highlight-red"],
+  ["text", "highlight-orange"],
+  ["text", "highlight-yellow"],
+  ["text", "highlight-blue"],
+  ["text", "highlight-purple"],
+  ["text", "highlight-green"],
   ["text-2", "page"],
   ["text-2", "sidebar"],
+  ["text-2", "card"],
+  ["text-2", "raised"],
+  ["text-2", "overlay"],
+  ["text-2", "overlay-hover"],
   ["text-3", "page"],
   ["text-3", "sidebar"],
-  ["text-muted", "page"],
-  ["text-muted", "sidebar"],
-  ["text-muted", "raised"],
+  ["text-3", "card"],
+  ["text-3", "overlay"],
   ["accent", "page"],
   ["accent", "sidebar"],
+  ["accent", "card"],
   ["accent", "raised"],
   ["accent", "accent-soft"],
   ["accent", "accent-mid"],
@@ -32,7 +46,6 @@ const TEXT_ON_SURFACE = [
   ["orange", "orange-mid"],
   ["red", "red-soft"],
   ["red", "red-mid"],
-  ["button-on", "button"],
   ["inverse-text", "inverse-bg"],
   ["inverse-text-2", "inverse-bg-2"],
 ];
@@ -49,7 +62,7 @@ const STEP_ON_STEP = [
 const MEDIA_BLOCK = /(@media[^{]+)\{((?:[^{}]*\{[^}]*\})*)\s*\}/g;
 const RULE = /([^{}]+)\{([^}]*)\}/g;
 const DECLARATION = /([\w-]+):\s*([^;]+);/g;
-const NUMBERS = /^rgb\((\d+) (\d+) (\d+)\)$/;
+const NUMBERS = /^rgb\((\d+) (\d+) (\d+)(?: \/ (\d+)%)?\)$/;
 const REFERENCE = /^var\((--[\w-]+)\)$/;
 const MIX =
   /^color-mix\(in srgb, var\((--[\w-]+)\) var\((--[\w-]+)\), var\((--[\w-]+)\)\)$/;
@@ -121,20 +134,29 @@ const valueOf = (name, mode) => {
   return value;
 };
 
+const blend = (front, back, share) =>
+  front.map((channel, index) => channel * share + back[index] * (1 - share));
+
 const rgb = (name, mode) => {
   const value = valueOf(name, mode);
   const color = value.match(RELATIVE)?.[1] ?? value;
   const numbers = color.match(NUMBERS);
-  if (numbers) return numbers.slice(1).map(Number);
+  if (numbers) {
+    const [, red, green, blue, opacity] = numbers;
+    const paint = [red, green, blue].map(Number);
+    return opacity === undefined
+      ? paint
+      : blend(paint, rgb(cosmic("page"), mode), opacity / 100);
+  }
   const reference = color.match(REFERENCE);
   if (reference) return rgb(reference[1], mode);
   const mix = color.match(MIX);
   assert.ok(mix, name + " is not numbers, a color, or a mix of two: " + value);
   const [, first, weight, second] = mix;
-  const share = parseFloat(valueOf(weight, mode)) / 100;
-  const end = rgb(second, mode);
-  return rgb(first, mode).map(
-    (channel, index) => channel * share + end[index] * (1 - share),
+  return blend(
+    rgb(first, mode),
+    rgb(second, mode),
+    parseFloat(valueOf(weight, mode)) / 100,
   );
 };
 

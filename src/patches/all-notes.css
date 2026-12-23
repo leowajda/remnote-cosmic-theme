@@ -3,7 +3,7 @@
     [data-test="Horizontal Scroll Right Button"],
     [data-test="Horizontal Scroll Left Button"]
   ) {
-  background-color: var(--cosmic-raised);
+  background-color: var(--cosmic-card);
   border-color: var(--cosmic-border);
 }
 
@@ -12,7 +12,7 @@
     [data-test="Horizontal Scroll Right Button"],
     [data-test="Horizontal Scroll Left Button"]
   ):hover {
-  background-color: var(--cosmic-hover);
+  background-color: var(--cosmic-raised);
 }
 
 .rn-all-notes

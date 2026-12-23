@@ -5,9 +5,12 @@ div[data-cy="omnibar"],
 }
 
 [id="search-results__list"] .rn-clr-background--hovered,
-[id="search-results__list"] [data-cmdopt-selected="true"],
-[id="search-results__list"] [aria-selected="true"] {
-  background-color: var(--cosmic-accent-mid);
+[id="search-results__list"]
+  [data-search-result="search-result-item"]:has(> [aria-selected="true"]) {
+  --rn-clr-content-secondary: var(--cosmic-text);
+  --rn-colors-gray-40-val: from var(--cosmic-text-2) r g b;
+
+  background-color: var(--cosmic-pressed);
   border-radius: var(--cosmic-radius-xs);
 }
 

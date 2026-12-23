@@ -10,10 +10,7 @@ svg[data-icon="learning-state-maintaining"] circle {
   fill: var(--cosmic-accent);
 }
 
-svg[data-icon="learning-state-paused"] path {
-  stroke: var(--cosmic-text-muted);
-}
-
+svg[data-icon="learning-state-paused"] path,
 svg[data-icon="learning-state-no-priority"] path {
   stroke: var(--cosmic-text-3);
 }
@@ -26,7 +23,7 @@ svg[data-icon="rem-document-light"] path[fill="#FCFCFF"],
 svg[data-icon="rem-folder-light"] path[fill="#FCFCFF"],
 svg[data-icon="rem-pdf-light"] path[fill="#FCFCFF"],
 svg[data-icon="rem-top-level-rem-light"] path[fill="#FCFCFF"] {
-  fill: var(--cosmic-sidebar);
+  fill: var(--cosmic-card);
 }
 
 svg[data-icon="rem-document-dark"] path[stroke="#53535B"],
