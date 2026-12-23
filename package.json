@@ -8,7 +8,7 @@
   "scripts": {
     "format": "prettier --write .",
     "check": "prettier --check . && stylelint \"src/**/*.css\" --max-warnings 0 && node --test",
-    "build": "export LC_ALL=C && rm -rf dist && mkdir dist && cat src/colors/*.css src/core/*.css src/patches/*.css > dist/theme.css && zip -qjX dist/cosmic.zip dist/theme.css manifest.json README.md assets/logo.png"
+    "build": "export LC_ALL=C && rm -rf dist && mkdir dist && cat src/colors/*.css src/core/*.css src/patches/*.css > dist/theme.css && zip -qjX dist/cosmic.zip dist/theme.css manifest.json README.md .github/assets/logo.png"
   },
   "devDependencies": {
     "prettier": "3.10.3",

@@ -13,6 +13,12 @@ config:
 treeView-beta
     %% GitHub Actions: https://docs.github.com/en/actions
     .github/ ## the GitHub page and automation with GitHub Actions
+        assets/ ## all pictures: renders go to .github/assets/png/, which Git ignores
+            black-hole.svg ## the banner, dark in both color schemes
+            logo.png ## the Marketplace logo, made from logo.svg: the build puts it in the ZIP
+            logo.svg ## the source of logo.png
+            screenshots/ ## light and dark views for the two READMEs
+            "*.svg" ## the banner studies
         workflows/
             %% Stylelint: https://stylelint.io/user-guide/rules
             %% Prettier: https://prettier.io/llms.txt
@@ -27,13 +33,6 @@ treeView-beta
         dependabot.yml ## daily updates from Dependabot
         zizmor.yml
         README.md ## the page on GitHub
-    art/ ## sources of the banner and the logo: renders go to art/png/, which Git ignores
-        black-hole.svg ## the banner, dark in both color schemes
-        logo.svg ## the source of assets/logo.png
-        "*.svg" ## the banner studies
-    assets/
-        logo.png ## the Marketplace logo, made from art/logo.svg
-        screenshots/ ## light and dark views for the two READMEs
     %% RemNote themes: https://plugins.remnote.com/custom-css
     src/ :::highlight ## the theme: the build joins colors, core, patches in this sequence
         %% color-mix: https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/color_value/color-mix
